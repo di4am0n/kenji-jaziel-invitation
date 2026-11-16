@@ -97,7 +97,7 @@ function Who() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-sm">
+        <div className="relative mx-auto w-full max-w-[16rem] sm:max-w-sm">
           <Cross className="mx-auto mb-4 h-10 w-7" />
           <PhotoArch />
           <img
@@ -238,7 +238,7 @@ function Where() {
   return (
     <section id="where" className="relative bg-sky-soft px-5 py-16">
       <Cloud className="-right-10 top-10 w-36 sm:w-52" />
-      <Star className="absolute left-6 top-24 h-5 w-5 animate-twinkle" />
+      <Star className="absolute left-5 top-6 h-5 w-5 animate-twinkle" />
       <div className="relative mx-auto max-w-xl">
         <SectionTitle eyebrow="Where" title="Celebrate with me" />
         <div className="mt-10 rounded-[2rem] bg-cream p-6 shadow-soft sm:p-8">
