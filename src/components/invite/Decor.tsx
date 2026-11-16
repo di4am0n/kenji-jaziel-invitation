@@ -79,14 +79,14 @@ export function SectionTitle({
 
 /* ---------- Laurel branch (computed along a curve) ---------- */
 type Pt = [number, number];
-const P: Pt[] = [[52, 96], [14, 84], [4, 44], [24, 6]];
+const P: [Pt, Pt, Pt, Pt] = [[52, 96], [14, 84], [4, 44], [24, 6]];
 const bez = (t: number): Pt => {
   const u = 1 - t;
-  return [0, 1].map((k) => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]) as Pt;
+  return ([0, 1] as const).map((k) => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]) as Pt;
 };
 const bezD = (t: number): Pt => {
   const u = 1 - t;
-  return [0, 1].map(
+  return ([0, 1] as const).map(
     (k) => 3 * u * u * (P[1][k] - P[0][k]) + 6 * u * t * (P[2][k] - P[1][k]) + 3 * t * t * (P[3][k] - P[2][k]),
   ) as Pt;
 };

@@ -23,7 +23,7 @@ let playing = false;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
-function pluck(out: AudioNode, freq: number, t: number, peak: number, decay: number, partials: number[][]) {
+function pluck(out: AudioNode, freq: number, t: number, peak: number, decay: number, partials: [number, number][]) {
   if (!ctx) return;
   const g = ctx.createGain();
   g.gain.setValueAtTime(0.0001, t);
