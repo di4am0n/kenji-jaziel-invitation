@@ -15,7 +15,7 @@ export function SectionNav() {
         const visible = entries.filter((e) => e.isIntersecting);
         if (visible.length) {
           const top = visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-          setActive(top.target.id);
+          if (top) setActive(top.target.id);
         }
       },
       { rootMargin: "-30% 0px -60% 0px" },
