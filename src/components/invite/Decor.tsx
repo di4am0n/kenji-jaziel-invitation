@@ -154,7 +154,7 @@ export function Tappable({ children, className, label }: { children: ReactNode; 
       type="button"
       aria-label={label}
       onClick={onTap}
-      className={cn("cursor-pointer touch-manipulation select-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn("relative cursor-pointer touch-manipulation select-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
     >
       <span key={popKey} className={cn("block", popKey > 0 && "animate-pop")}>
         {children}
