@@ -16,8 +16,7 @@ export function MusicToggle() {
       aria-pressed={playing}
       aria-label={playing ? "Pause the lullaby" : "Play a soft lullaby"}
       className={cn(
-        "fixed bottom-4 right-4 z-50 flex h-12 items-center gap-2 rounded-full border border-cream/80 bg-cream/70 px-4 text-sm font-medium text-primary shadow-glow backdrop-blur-xl transition-transform hover:-translate-y-0.5",
-        "pb-[env(safe-area-inset-bottom)]",
+        "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-12 items-center gap-2 rounded-full border border-cream/80 bg-cream/70 px-4 text-sm font-medium text-primary shadow-glow backdrop-blur-xl transition-transform hover:-translate-y-0.5",
       )}
     >
       {playing ? (
