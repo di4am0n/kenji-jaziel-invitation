@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Single-page invitation: all event details live in `src/lib/invitation.ts` and section anchors come from its `sections` list — edit data there, not in markup, so the nav and content stay in sync.
