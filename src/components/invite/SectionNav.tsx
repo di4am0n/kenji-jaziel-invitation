@@ -24,20 +24,23 @@ export function SectionNav() {
     return () => observer.disconnect();
   }, []);
 
-  // Keep the active pill visible in the scrollable bar on phones
+  // Keep the active pill centred in the scrollable bar on phones (without moving the page)
   useEffect(() => {
-    const el = listRef.current?.querySelector<HTMLElement>(`[data-id="${active}"]`);
-    el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+    if (list && el) {
+      list.scrollTo({ left: el.offsetLeft - list.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
+    }
   }, [active]);
 
   return (
     <nav
       aria-label="Invitation sections"
-      className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-cream/80 backdrop-blur-md"
+      className="fixed inset-x-2 top-2 z-50 mx-auto max-w-3xl rounded-full border border-cream/80 bg-cream/55 shadow-soft backdrop-blur-xl backdrop-saturate-150"
     >
       <div
         ref={listRef}
-        className="no-scrollbar mx-auto flex max-w-4xl items-center gap-1.5 overflow-x-auto px-3 py-2.5 sm:justify-center sm:gap-2"
+        className="no-scrollbar relative flex items-center gap-1 overflow-x-auto rounded-full p-1.5 sm:justify-center"
       >
         {sections.map((s) => (
           <a
@@ -48,8 +51,8 @@ export function SectionNav() {
             className={cn(
               "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300",
               active === s.id
-                ? "bg-primary text-primary-foreground shadow-soft"
-                : "text-primary hover:bg-secondary",
+                ? "bg-primary text-primary-foreground shadow-soft ring-1 ring-gold/70"
+                : "text-primary hover:bg-cream/80",
             )}
           >
             {s.label}

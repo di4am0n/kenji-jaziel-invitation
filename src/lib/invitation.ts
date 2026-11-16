@@ -1,3 +1,8 @@
+import giftDiapers from "@/assets/gift-diapers.png";
+import giftClothes from "@/assets/gift-clothes.png";
+import giftBooks from "@/assets/gift-books.png";
+import giftToys from "@/assets/gift-toys.png";
+
 // All invitation details in one place — edit these to update the whole page.
 export const invitation = {
   firstName: "Kenji",
@@ -6,6 +11,10 @@ export const invitation = {
   parents: "[PARENTS' NAMES]",
   date: "DAY, DATE",
   ceremonyTime: "CEREMONY TIME",
+  // Exact start / end used by the countdown and "Add to calendar".
+  // PLACEHOLDER — replace with the real date & time (keep the +08:00 time-zone offset).
+  startsAt: "2026-12-27T10:00:00+08:00",
+  endsAt: "2026-12-27T15:00:00+08:00",
   church: {
     name: "CHURCH NAME",
     address: "CHURCH ADDRESS",
@@ -18,6 +27,12 @@ export const invitation = {
   verse: {
     text: "Every good and perfect gift is from above.",
     ref: "James 1:17",
+  },
+  rsvp: {
+    // Phone number guests send their RSVP to, with country code and no "+" (e.g. "639171234567").
+    // Leave empty and guests will pick who to send it to.
+    phone: "",
+    deadline: "Kindly let us know by [RSVP DATE]",
   },
   godfathers: [
     "[NINONG NAME 1]",
@@ -33,6 +48,13 @@ export const invitation = {
     "[NINANG NAME 4]",
     "[NINANG NAME 5]",
   ],
+  // Add a shop / registry link to any gift to show a "See ideas" button on its card.
+  gifts: [
+    { img: giftDiapers, label: "Diapers & baby wipes", link: "" },
+    { img: giftClothes, label: "Baby clothes & soft blankets", link: "" },
+    { img: giftBooks, label: "Board books", link: "" },
+    { img: giftToys, label: "Age-appropriate baby toys", link: "" },
+  ],
 };
 
 export const sections = [
@@ -43,8 +65,13 @@ export const sections = [
   { id: "why", label: "Why" },
   { id: "godparents", label: "Godparents" },
   { id: "gifts", label: "Gifts" },
+  { id: "rsvp", label: "RSVP" },
 ] as const;
 
 export function mapsUrl(place: string, address: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, ${address}`)}`;
+}
+
+export function wazeUrl(place: string, address: string) {
+  return `https://waze.com/ul?q=${encodeURIComponent(`${place}, ${address}`)}&navigate=yes`;
 }

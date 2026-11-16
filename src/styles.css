@@ -42,6 +42,8 @@
   --color-sky-deep: var(--sky-deep);
   --color-cream: var(--cream);
   --color-star: var(--star);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -84,6 +86,11 @@
   --sky-deep: oklch(0.9 0.04 243);
   --cream: oklch(0.985 0.014 85);
   --star: oklch(0.74 0.11 240);
+  /* Champagne-gold foil accent */
+  --gold: oklch(0.84 0.08 88);
+  --gold-deep: oklch(0.68 0.1 78);
+  --gradient-gold: linear-gradient(135deg, oklch(0.93 0.05 92) 0%, oklch(0.76 0.1 80) 40%, oklch(0.95 0.04 95) 58%, oklch(0.7 0.1 76) 100%);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--gold) 55%, transparent), 0 30px 60px -28px color-mix(in oklab, var(--primary) 55%, transparent);
 
   --gradient-sky: linear-gradient(180deg, oklch(0.91 0.04 245) 0%, oklch(0.95 0.022 243) 55%, oklch(0.93 0.03 245) 100%);
   --gradient-sky-soft: linear-gradient(180deg, oklch(0.955 0.02 243), oklch(0.93 0.03 245));
@@ -142,6 +149,12 @@
   box-shadow: var(--shadow-frame);
 }
 /* Arched photo / card frame like the original design */
+@utility bg-gold-gradient {
+  background: var(--gradient-gold);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
 @utility arch {
   border-radius: 999px 999px 1.5rem 1.5rem;
 }
@@ -171,6 +184,30 @@
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes pop {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.12) rotate(-6deg); }
+  60% { transform: scale(0.96) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@utility animate-burst {
+  animation: burst 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@utility animate-pop {
+  animation: pop 0.6s ease-out;
+}
+@utility animate-eq {
+  animation: eq 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
 @utility animate-float {
   animation: float 5s ease-in-out infinite;
 }
@@ -182,6 +219,15 @@
 }
 @utility animate-rise {
   animation: rise-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Sections gently rise in as guests scroll (where supported) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 240px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
