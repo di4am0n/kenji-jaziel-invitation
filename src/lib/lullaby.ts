@@ -81,9 +81,7 @@ export const lullaby = {
     master.connect(delay);
     delay.connect(fb).connect(delay);
     delay.connect(wet).connect(ctx.destination);
-    const m = master;
-    m.addEventListener?.("ended", () => undefined);
-    (m as GainNode & { _fx?: AudioNode[] })._fx = [delay, fb, wet];
+    (master as GainNode & { _fx?: AudioNode[] })._fx = [delay, fb, wet];
     schedule(ctx.currentTime + 0.15);
     playing = true;
     emit();
