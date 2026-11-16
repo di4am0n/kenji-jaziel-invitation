@@ -47,10 +47,10 @@ function schedule(start: number) {
   const out = master;
   let t = start;
   for (const [note, beats] of MELODY) {
-    pluck(out, N[note], t, 0.22, 1.8, [[1, 1], [2, 0.3], [3.01, 0.08], [4.2, 0.04]]);
+    pluck(out, N[note] ?? 440, t, 0.22, 1.8, [[1, 1], [2, 0.3], [3.01, 0.08], [4.2, 0.04]]);
     t += beats * BEAT;
   }
-  BASS.forEach((note, i) => pluck(out, N[note], start + i * 2 * BEAT, 0.09, 1.4, [[1, 1], [2, 0.2]]));
+  BASS.forEach((note, i) => pluck(out, N[note] ?? 130.81, start + i * 2 * BEAT, 0.09, 1.4, [[1, 1], [2, 0.2]]));
   const next = start + SONG_BEATS * BEAT + BEAT * 2;
   timer = setTimeout(() => schedule(next), Math.max(0, (next - ctx.currentTime - 0.6) * 1000));
 }
