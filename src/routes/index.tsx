@@ -311,7 +311,7 @@ function VenueBlock({
   time: string;
 }) {
   const small =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary/25 bg-cream px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary";
+    "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-primary/25 bg-cream px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary";
   return (
     <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
       <div className="sm:mx-0">
