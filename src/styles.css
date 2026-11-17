@@ -134,6 +134,25 @@
   h1, h2, h3 {
     font-family: var(--font-display);
   }
+  /* Anything a guest can click shows a hand pointer (Tailwind's reset makes buttons an arrow). */
+  a[href],
+  area[href],
+  button:not(:disabled),
+  [role="button"]:not(:disabled):not([aria-disabled="true"]),
+  summary,
+  select,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  label:has(input, select, textarea) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 @utility bg-sky-gradient {
