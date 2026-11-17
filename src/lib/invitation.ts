@@ -1,6 +1,6 @@
 import giftDiapers from "@/assets/gift-diapers.png";
 import giftClothes from "@/assets/gift-clothes.png";
-import giftBooks from "@/assets/gift-books.png";
+import giftMoney from "@/assets/gift-money.png";
 import giftToys from "@/assets/gift-toys.png";
 
 // All invitation details in one place — edit these to update the whole page.
@@ -52,7 +52,7 @@ export const invitation = {
   gifts: [
     { img: giftDiapers, label: "Diapers & baby wipes", link: "" },
     { img: giftClothes, label: "Baby clothes & soft blankets", link: "" },
-    { img: giftBooks, label: "Board books", link: "" },
+    { img: giftMoney, label: "Monetary gift", link: "" },
     { img: giftToys, label: "Age-appropriate baby toys", link: "" },
   ],
 };
