@@ -50,9 +50,9 @@ export const invitation = {
   ],
   // Add a shop / registry link to any gift to show a "See ideas" button on its card.
   gifts: [
-    { img: giftDiapers, label: "Diapers & baby wipes", link: "" },
-    { img: giftClothes, label: "Baby clothes & soft blankets", link: "" },
     { img: giftMoney, label: "Monetary gift", link: "" },
+    { img: giftClothes, label: "Baby clothes & soft blankets", link: "" },
+    { img: giftDiapers, label: "Diapers & baby wipes", link: "" },
     { img: giftToys, label: "Age-appropriate baby toys", link: "" },
   ],
 };
