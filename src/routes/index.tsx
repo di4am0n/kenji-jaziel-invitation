@@ -3,7 +3,6 @@ import { Church, MapPin, PartyPopper, CalendarHeart, Clock, Navigation, External
 
 import teddy from "@/assets/teddy.png";
 import balloon from "@/assets/balloon.png";
-import { SectionNav } from "@/components/invite/SectionNav";
 import { EnvelopeIntro } from "@/components/invite/EnvelopeIntro";
 import { MusicToggle } from "@/components/invite/MusicToggle";
 import { Rsvp } from "@/components/invite/Rsvp";
@@ -44,8 +43,7 @@ function Index() {
   return (
     <>
       <EnvelopeIntro />
-      <SectionNav />
-      <main className="relative overflow-hidden pt-16">
+      <main className="relative overflow-hidden">
         <Who />
         <What />
         <When />
