@@ -1,7 +1,22 @@
 import { Link } from "@tanstack/react-router";
+import { Download, Loader2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import teddy from "@/assets/teddy.png";
 import { Cloud, Cross, LaurelCrest, Star, StarDivider } from "@/components/invite/Decor";
 import { invitation as inv } from "@/lib/invitation";
+import { deliverFile } from "@/lib/download";
+
+async function renderLetterPng(node: HTMLElement) {
+  const { toBlob } = await import("html-to-image");
+  await document.fonts?.ready;
+  await Promise.all(
+    Array.from(node.querySelectorAll("img")).map((img) => img.decode().catch(() => undefined)),
+  );
+  const bg = getComputedStyle(node).backgroundColor;
+  const blob = await toBlob(node, { pixelRatio: 3, cacheBust: true, backgroundColor: bg });
+  if (!blob) throw new Error("Could not create image");
+  return blob;
+}
 
 export type LetterKind = "tito" | "tita";
 
@@ -10,6 +25,44 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
   const title = isTito ? "Tito" : "Tita";
   const role = isTito ? "Ninong" : "Ninang";
   const roleEn = isTito ? "Godfather" : "Godmother";
+  const filename = `Letter-from-${inv.firstName}-to-${role}.png`;
+
+  const captureRef = useRef<HTMLDivElement>(null);
+  const [png, setPng] = useState<Blob | null>(null);
+  const [status, setStatus] = useState<"preparing" | "ready" | "error">("preparing");
+
+  // Prepare the image ahead of time so the tap saves it instantly (keeps phones happy).
+  useEffect(() => {
+    let cancelled = false;
+    setStatus("preparing");
+    setPng(null);
+    const node = captureRef.current;
+    if (!node) return;
+    renderLetterPng(node)
+      .then((blob) => {
+        if (cancelled) return;
+        setPng(blob);
+        setStatus("ready");
+      })
+      .catch(() => !cancelled && setStatus("error"));
+    return () => {
+      cancelled = true;
+    };
+  }, [kind]);
+
+  const onDownload = async () => {
+    if (png) return void deliverFile(png, filename);
+    if (!captureRef.current) return;
+    setStatus("preparing");
+    try {
+      const blob = await renderLetterPng(captureRef.current);
+      setPng(blob);
+      setStatus("ready");
+      await deliverFile(blob, filename);
+    } catch {
+      setStatus("error");
+    }
+  };
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-sky px-4 py-10 sm:py-16">
@@ -32,7 +85,9 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
         ))}
       </nav>
 
-      <article className="relative mx-auto max-w-xl rounded-[2rem] border border-gold/40 bg-cream px-6 py-10 text-foreground shadow-xl sm:px-12 sm:py-14">
+      <div className="relative mx-auto max-w-xl">
+      <div ref={captureRef} className="bg-sky p-3 sm:p-5">
+      <article className="relative rounded-[2rem] border border-gold/40 bg-cream px-6 py-10 text-foreground shadow-xl sm:px-12 sm:py-14">
         <div className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-gold/30" />
         <div className="relative flex flex-col items-center text-center">
           <Cross className="mb-2 h-6 w-6 text-gold-deep" />
@@ -69,6 +124,23 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
           <p className="mt-2 text-sm text-muted-foreground">with Mommy &amp; Daddy, {inv.parents}</p>
         </div>
       </article>
+      </div>
+      </div>
+
+      <div className="relative mx-auto mt-6 flex max-w-xl flex-col items-center gap-2">
+        <button
+          type="button"
+          onClick={onDownload}
+          disabled={status === "preparing"}
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-lg transition hover:opacity-90 disabled:opacity-60"
+        >
+          {status === "preparing" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+          {status === "preparing" ? "Preparing image…" : "Save letter as image (PNG)"}
+        </button>
+        {status === "error" && (
+          <p className="text-xs text-destructive">Sorry, the image couldn't be made. Please try again.</p>
+        )}
+      </div>
     </main>
   );
 }
