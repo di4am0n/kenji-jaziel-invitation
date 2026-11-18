@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Single-page invitation: all event details live in `src/lib/invitation.ts` and section anchors come from its `sections` list — edit data there, not in markup, so the nav and content stay in sync.
 - Guest actions (countdown, calendar links, RSVP message/links) are pure helpers in `src/lib/guest-tools.ts` with tests in `src/test/guest-tools.test.ts`; the lullaby is synthesized in-browser (`src/lib/lullaby.ts`) and only starts from a guest tap — no audio files, no autoplay.
+- Godparent letters live at /letter/tito and /letter/tita (shared component in src/components/letter), separate from the invitation page and not linked from it.

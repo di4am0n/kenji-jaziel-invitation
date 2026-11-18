@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LetterTitaRouteImport } from './routes/letter.tita'
+import { Route as LetterTitoRouteImport } from './routes/letter.tito'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LetterTitaRoute = LetterTitaRouteImport.update({
+  id: '/letter/tita',
+  path: '/letter/tita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LetterTitoRoute = LetterTitoRouteImport.update({
+  id: '/letter/tito',
+  path: '/letter/tito',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/letter/tita': typeof LetterTitaRoute
+  '/letter/tito': typeof LetterTitoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/letter/tita': typeof LetterTitaRoute
+  '/letter/tito': typeof LetterTitoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/letter/tita': typeof LetterTitaRoute
+  '/letter/tito': typeof LetterTitoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/letter/tita' | '/letter/tito'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/letter/tita' | '/letter/tito'
+  id: '__root__' | '/' | '/letter/tita' | '/letter/tito'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LetterTitaRoute: typeof LetterTitaRoute
+  LetterTitoRoute: typeof LetterTitoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/letter/tita': {
+      id: '/letter/tita'
+      path: '/letter/tita'
+      fullPath: '/letter/tita'
+      preLoaderRoute: typeof LetterTitaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letter/tito': {
+      id: '/letter/tito'
+      path: '/letter/tito'
+      fullPath: '/letter/tito'
+      preLoaderRoute: typeof LetterTitoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LetterTitaRoute: LetterTitaRoute,
+  LetterTitoRoute: LetterTitoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

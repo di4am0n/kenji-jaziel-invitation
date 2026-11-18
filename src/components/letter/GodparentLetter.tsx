@@ -1,0 +1,74 @@
+import { Link } from "@tanstack/react-router";
+import teddy from "@/assets/teddy.png";
+import { Cloud, Cross, LaurelCrest, Star, StarDivider } from "@/components/invite/Decor";
+import { invitation as inv } from "@/lib/invitation";
+
+export type LetterKind = "tito" | "tita";
+
+export function GodparentLetter({ kind }: { kind: LetterKind }) {
+  const isTito = kind === "tito";
+  const title = isTito ? "Tito" : "Tita";
+  const role = isTito ? "Ninong" : "Ninang";
+  const roleEn = isTito ? "Godfather" : "Godmother";
+
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-sky px-4 py-10 sm:py-16">
+      <Cloud className="pointer-events-none absolute -left-10 top-10 w-40 opacity-80" />
+      <Cloud className="pointer-events-none absolute -right-12 top-1/2 w-48 opacity-70" />
+      <Star className="absolute left-8 top-1/3 h-4 w-4 text-gold" />
+      <Star className="absolute right-10 top-24 h-3 w-3 text-gold" />
+
+      <nav className="relative mx-auto mb-6 flex max-w-xl justify-center gap-2" aria-label="Choose letter">
+        {(["tito", "tita"] as const).map((k) => (
+          <Link
+            key={k}
+            to={k === "tito" ? "/letter/tito" : "/letter/tita"}
+            className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${
+              k === kind ? "bg-primary text-primary-foreground shadow" : "bg-cream/80 text-foreground hover:bg-cream"
+            }`}
+          >
+            {k === "tito" ? "For Ninong" : "For Ninang"}
+          </Link>
+        ))}
+      </nav>
+
+      <article className="relative mx-auto max-w-xl rounded-[2rem] border border-gold/40 bg-cream px-6 py-10 text-foreground shadow-xl sm:px-12 sm:py-14">
+        <div className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-gold/30" />
+        <div className="relative flex flex-col items-center text-center">
+          <Cross className="mb-2 h-6 w-6 text-gold-deep" />
+          <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">A little letter for my future {role}</p>
+          <img src={teddy} alt="" className="my-4 w-24 sm:w-28" />
+          <LaurelCrest className="w-40 text-gold-deep" />
+        </div>
+
+        <div className="relative mt-6 space-y-4 text-left text-[15px] leading-relaxed sm:text-base">
+          <p className="font-display text-3xl italic sm:text-4xl">Dear {title},</p>
+          <p>
+            Hi {title}! It's me, little {inv.firstName}. I may still be too small to say this out loud, so Mommy and
+            Daddy are helping me write this letter to you. 💙
+          </p>
+          <p>
+            Soon I will be christened and welcomed into God's family, and I would love for you to be part of that
+            special day — not just as a guest, but as my <strong>{role}</strong> ({roleEn}).
+          </p>
+          <p>
+            Mommy and Daddy chose you because you are kind, loving, and someone they truly trust. I would be so happy to
+            have you guide me in faith, cheer me on as I grow, and be someone I can always run to.
+          </p>
+          <p>
+            I promise to give you lots of giggles, sticky hugs, and maybe a few sleepless nights when you babysit me. 😊
+          </p>
+          <p className="font-medium">So, {title}… will you be my {role}?</p>
+        </div>
+
+        <StarDivider className="relative my-8" />
+
+        <div className="relative text-center">
+          <p className="text-sm text-muted-foreground">With lots of love and tiny hugs,</p>
+          <p className="mt-1 font-display text-3xl italic">{inv.fullName}</p>
+          <p className="mt-2 text-sm text-muted-foreground">with Mommy &amp; Daddy, {inv.parents}</p>
+        </div>
+      </article>
+    </main>
+  );
+}
