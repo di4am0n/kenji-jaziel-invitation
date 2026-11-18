@@ -8,7 +8,7 @@ export const invitation = {
   firstName: "Kenji",
   lastName: "Jaziel",
   fullName: "Kenji Jaziel",
-  parents: "[PARENTS' NAMES]",
+  parents: "Jessebel & Benjie",
   date: "DAY, DATE",
   ceremonyTime: "CEREMONY TIME",
   // Exact start / end used by the countdown and "Add to calendar".
