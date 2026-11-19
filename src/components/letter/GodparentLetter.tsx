@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Download, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import teddy from "@/assets/teddy.png";
-import kenjiPhoto from "@/assets/kenji-portrait.jpg.asset.json";
+import kenjiPhoto from "@/assets/kenji-cutout.png.asset.json";
 import { Cloud, Cross, LaurelCrest, Star, StarDivider } from "@/components/invite/Decor";
 import { invitation as inv } from "@/lib/invitation";
 import { deliverFile } from "@/lib/download";
@@ -97,7 +97,7 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
 
         <div className="relative mt-6 space-y-4 text-left text-[15px] leading-relaxed sm:text-base">
           <figure className="relative float-right mb-2 ml-4 w-32 sm:w-44">
-            <img src={kenjiPhoto.url} alt={`Baby ${inv.firstName}`} crossOrigin="anonymous" className="aspect-[3/4] w-full rounded-2xl object-cover object-[50%_30%] shadow-md ring-1 ring-gold/40" />
+            <img src={kenjiPhoto.url} alt={`Baby ${inv.firstName}`} crossOrigin="anonymous" className="w-full drop-shadow-md" />
             <img src={teddy} alt="" className="absolute -bottom-3 -left-5 w-12 sm:w-14" />
           </figure>
           <p className="font-display text-3xl italic sm:text-4xl">Dear {title},</p>
