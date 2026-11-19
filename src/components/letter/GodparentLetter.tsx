@@ -3,7 +3,7 @@ import { Download, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import teddy from "@/assets/teddy.png";
 import kenjiPhoto from "@/assets/kenji-cutout.png.asset.json";
-import { Cloud, Cross, LaurelCrest, Star, StarDivider } from "@/components/invite/Decor";
+import { Cloud, Cross, Star, StarDivider } from "@/components/invite/Decor";
 import { invitation as inv } from "@/lib/invitation";
 import { deliverFile } from "@/lib/download";
 
@@ -92,7 +92,6 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
         <div className="relative flex flex-col items-center text-center">
           <Cross className="mb-2 h-6 w-6 text-gold-deep" />
           <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">A little letter for my future {role}</p>
-          <LaurelCrest className="mt-4 w-40 text-gold-deep" />
         </div>
 
         <div className="relative mt-6 space-y-4 text-left text-[15px] leading-relaxed sm:text-base">
