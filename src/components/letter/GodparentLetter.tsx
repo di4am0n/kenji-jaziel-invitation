@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Download, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import teddy from "@/assets/teddy.png";
+import kenjiPhoto from "@/assets/kenji-portrait.jpg.asset.json";
 import { Cloud, Cross, LaurelCrest, Star, StarDivider } from "@/components/invite/Decor";
 import { invitation as inv } from "@/lib/invitation";
 import { deliverFile } from "@/lib/download";
@@ -12,8 +13,7 @@ async function renderLetterPng(node: HTMLElement) {
   await Promise.all(
     Array.from(node.querySelectorAll("img")).map((img) => img.decode().catch(() => undefined)),
   );
-  const bg = getComputedStyle(node).backgroundColor;
-  const blob = await toBlob(node, { pixelRatio: 3, cacheBust: true, backgroundColor: bg });
+  const blob = await toBlob(node, { pixelRatio: 3, cacheBust: true, style: { boxShadow: "none", margin: "0" } });
   if (!blob) throw new Error("Could not create image");
   return blob;
 }
@@ -27,7 +27,7 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
   const roleEn = isTito ? "Godfather" : "Godmother";
   const filename = `Letter-from-${inv.firstName}-to-${role}.png`;
 
-  const captureRef = useRef<HTMLDivElement>(null);
+  const captureRef = useRef<HTMLElement>(null);
   const [png, setPng] = useState<Blob | null>(null);
   const [status, setStatus] = useState<"preparing" | "ready" | "error">("preparing");
 
@@ -86,13 +86,20 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
       </nav>
 
       <div className="relative mx-auto max-w-xl">
-      <div ref={captureRef} className="bg-sky p-3 sm:p-5">
-      <article className="relative rounded-[2rem] border border-gold/40 bg-cream px-6 py-10 text-foreground shadow-xl sm:px-12 sm:py-14">
+      <div className="p-3 sm:p-5">
+      <article ref={captureRef} className="relative rounded-[2rem] border border-gold/40 bg-cream px-6 py-10 text-foreground shadow-xl sm:px-12 sm:py-14">
         <div className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-gold/30" />
         <div className="relative flex flex-col items-center text-center">
           <Cross className="mb-2 h-6 w-6 text-gold-deep" />
           <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">A little letter for my future {role}</p>
-          <img src={teddy} alt="" className="my-4 w-24 sm:w-28" />
+          <div className="relative my-5">
+            <div className="rounded-full bg-gold-gradient p-[3px] shadow-glow">
+              <div className="rounded-full bg-cream p-1.5">
+                <img src={kenjiPhoto.url} alt={`Baby ${inv.firstName}`} crossOrigin="anonymous" className="h-36 w-36 rounded-full object-cover object-[50%_35%] sm:h-44 sm:w-44" />
+              </div>
+            </div>
+            <img src={teddy} alt="" className="absolute -bottom-2 -right-8 w-16 sm:w-20" />
+          </div>
           <LaurelCrest className="w-40 text-gold-deep" />
         </div>
 

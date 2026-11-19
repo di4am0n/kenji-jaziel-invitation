@@ -1,3 +1,4 @@
+import kenjiPhoto from "@/assets/kenji-portrait.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Church, MapPin, PartyPopper, CalendarHeart, Clock, Navigation, ExternalLink } from "lucide-react";
 
@@ -68,8 +69,8 @@ function PhotoArch() {
         <div className="arch bg-cream p-2.5">
           <div className="arch bg-gold-gradient p-px">
             <div className="arch relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-sky-soft">
-              <div className="arch absolute inset-3 border border-dashed border-gold-deep/40" />
-              <Cross className="h-12 w-9 opacity-40" />
+              <img src={kenjiPhoto.url} alt={`Baby ${inv.firstName}`} className="absolute inset-0 h-full w-full object-cover object-[50%_35%]" />
+              <div className="arch pointer-events-none absolute inset-3 border border-gold/50" />
             </div>
           </div>
         </div>
