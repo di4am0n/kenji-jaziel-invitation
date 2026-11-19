@@ -92,18 +92,14 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
         <div className="relative flex flex-col items-center text-center">
           <Cross className="mb-2 h-6 w-6 text-gold-deep" />
           <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">A little letter for my future {role}</p>
-          <div className="relative my-5">
-            <div className="rounded-full bg-gold-gradient p-[3px] shadow-glow">
-              <div className="rounded-full bg-cream p-1.5">
-                <img src={kenjiPhoto.url} alt={`Baby ${inv.firstName}`} crossOrigin="anonymous" className="h-36 w-36 rounded-full object-cover object-[50%_35%] sm:h-44 sm:w-44" />
-              </div>
-            </div>
-            <img src={teddy} alt="" className="absolute -bottom-2 -right-8 w-16 sm:w-20" />
-          </div>
-          <LaurelCrest className="w-40 text-gold-deep" />
+          <LaurelCrest className="mt-4 w-40 text-gold-deep" />
         </div>
 
         <div className="relative mt-6 space-y-4 text-left text-[15px] leading-relaxed sm:text-base">
+          <figure className="relative float-right mb-2 ml-4 w-32 sm:w-44">
+            <img src={kenjiPhoto.url} alt={`Baby ${inv.firstName}`} crossOrigin="anonymous" className="aspect-[3/4] w-full rounded-2xl object-cover object-[50%_30%] shadow-md ring-1 ring-gold/40" />
+            <img src={teddy} alt="" className="absolute -bottom-3 -left-5 w-12 sm:w-14" />
+          </figure>
           <p className="font-display text-3xl italic sm:text-4xl">Dear {title},</p>
           <p>
             Hi {title}! It's me, little {inv.firstName}. I may still be too small to say this out loud, so Mommy and
@@ -120,7 +116,7 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
           <p>
             I promise to give you lots of giggles, sticky hugs, and maybe a few sleepless nights when you babysit me. 😊
           </p>
-          <p className="font-medium">So, {title}… will you be my {role}?</p>
+          <p className="clear-both font-medium">So, {title}… will you be my {role}?</p>
         </div>
 
         <StarDivider className="relative my-8" />
