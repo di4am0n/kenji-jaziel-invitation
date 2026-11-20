@@ -16,7 +16,7 @@ export const invitation = {
   startsAt: "2026-12-27T10:00:00+08:00",
   endsAt: "2026-12-27T15:00:00+08:00",
   church: {
-    name: "CHURCH NAME",
+    name: "Salvacion Barangay Chapel",
     address: "CHURCH ADDRESS",
   },
   reception: {
