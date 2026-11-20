@@ -12,9 +12,9 @@ export const invitation = {
   date: "Saturday, JANUARY 9, 2027",
   ceremonyTime: "9:30 AM",
   // Exact start / end used by the countdown and "Add to calendar".
-  // PLACEHOLDER — replace with the real date & time (keep the +08:00 time-zone offset).
-  startsAt: "2026-12-27T10:00:00+08:00",
-  endsAt: "2026-12-27T15:00:00+08:00",
+  // Saturday, January 9, 2027 — ceremony 9:30 AM, reception from 12:00 NN.
+  startsAt: "2027-01-09T09:30:00+08:00",
+  endsAt: "2027-01-09T17:00:00+08:00",
   church: {
     name: "Salvacion Barangay Chapel",
     address: "Salvacion, Baao, Camarines Sur",
