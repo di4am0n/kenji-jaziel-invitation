@@ -18,6 +18,9 @@ export const invitation = {
   church: {
     name: "Salvacion Barangay Chapel",
     address: "CHURCH ADDRESS",
+    // Exact pin from the Google Maps link you sent (Salvacion, Baao, Camarines Sur).
+    lat: 13.4623477,
+    lng: 123.3776472,
   },
   reception: {
     name: "RECEPTION VENUE",
@@ -74,4 +77,19 @@ export function mapsUrl(place: string, address: string) {
 
 export function wazeUrl(place: string, address: string) {
   return `https://waze.com/ul?q=${encodeURIComponent(`${place}, ${address}`)}&navigate=yes`;
+}
+
+// Live Google map shown inside the invitation (no API key needed).
+export function mapsEmbedUrl(lat: number, lng: number, zoom = 17) {
+  return `https://maps.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`;
+}
+
+// "Get directions" straight to the exact pin.
+export function mapsDirUrl(lat: number, lng: number) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+}
+
+// Open the exact pin in the Google Maps app / website.
+export function mapsPinUrl(lat: number, lng: number) {
+  return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
 }
