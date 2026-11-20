@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { CalendarPlus, Check, Copy, Download } from "lucide-react";
+import { CalendarPlus, Check, Copy } from "lucide-react";
 import { invitation as inv } from "@/lib/invitation";
-import { buildIcs, getCountdown, googleCalendarUrl } from "@/lib/guest-tools";
+import { getCountdown, googleCalendarUrl } from "@/lib/guest-tools";
 import { cn } from "@/lib/utils";
 
 function useNow() {
@@ -86,21 +86,10 @@ const calendarEvent = () => ({
 });
 
 export function AddToCalendar() {
-  const downloadIcs = () => {
-    const blob = new Blob([buildIcs(calendarEvent())], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${inv.firstName.toLowerCase()}-christening.ics`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
   const btn =
-    "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-transform hover:-translate-y-0.5";
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-transform hover:-translate-y-0.5";
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="flex justify-center">
       <a
         href={googleCalendarUrl(calendarEvent())}
         target="_blank"
@@ -110,10 +99,6 @@ export function AddToCalendar() {
         <CalendarPlus className="h-4 w-4" aria-hidden="true" />
         Google Calendar
       </a>
-      <button type="button" onClick={downloadIcs} className={cn(btn, "border border-primary/30 bg-cream text-primary")}>
-        <Download className="h-4 w-4" aria-hidden="true" />
-        Apple / Outlook
-      </button>
     </div>
   );
 }

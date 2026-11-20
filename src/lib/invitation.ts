@@ -25,7 +25,7 @@ export const invitation = {
   reception: {
     name: "RECEPTION VENUE",
     address: "Zone 2, Salvacion, Baao, Camarines Sur",
-    time: "RECEPTION TIME",
+    time: "12:00 NN",
   },
   verse: {
     text: "Every good and perfect gift is from above.",
