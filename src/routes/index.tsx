@@ -1,6 +1,6 @@
 import kenjiPhoto from "@/assets/kenji-portrait.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
-import { Church, MapPin, PartyPopper, CalendarHeart, Clock, Navigation, ExternalLink } from "lucide-react";
+import { Church, MapPin, PartyPopper, CalendarHeart, Clock, ExternalLink } from "lucide-react";
 
 import teddy from "@/assets/teddy.png";
 import balloon from "@/assets/balloon.png";
@@ -8,7 +8,6 @@ import { EnvelopeIntro } from "@/components/invite/EnvelopeIntro";
 import { MusicToggle } from "@/components/invite/MusicToggle";
 import { Rsvp } from "@/components/invite/Rsvp";
 import { AddToCalendar, CopyButton, Countdown, CountdownPill } from "@/components/invite/GuestTools";
-import { MapFrame } from "@/components/invite/MapFrame";
 import {
   Cloud,
   Cross,
@@ -19,7 +18,7 @@ import {
   StarDivider,
   Tappable,
 } from "@/components/invite/Decor";
-import { invitation as inv, mapsDirUrl, mapsPinUrl, mapsUrl, wazeUrl } from "@/lib/invitation";
+import { invitation as inv } from "@/lib/invitation";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -278,7 +277,6 @@ function Where() {
             name={inv.church.name}
             address={inv.church.address}
             time={inv.ceremonyTime}
-            map={{ lat: inv.church.lat, lng: inv.church.lng }}
           />
           <div className="my-10 flex items-center gap-3" aria-hidden="true">
             <span className="h-px flex-1 bg-linear-to-r from-transparent to-gold-deep" />
@@ -304,14 +302,12 @@ function VenueBlock({
   name,
   address,
   time,
-  map,
 }: {
   icon: React.ReactNode;
   label: string;
   name: string;
   address: string;
   time: string;
-  map?: { lat: number; lng: number };
 }) {
   const small =
     "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-primary/25 bg-cream px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary";
@@ -331,34 +327,9 @@ function VenueBlock({
           <Clock className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
           {time}
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          <a
-            href={map ? mapsPinUrl(map.lat, map.lng) : mapsUrl(name, address)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5"
-          >
-            <Navigation className="h-4 w-4" aria-hidden="true" />
-            Google Maps
-          </a>
-          {map && (
-            <a
-              href={mapsDirUrl(map.lat, map.lng)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={small}
-            >
-              <Navigation className="h-4 w-4" aria-hidden="true" />
-              Get directions
-            </a>
-          )}
-          <a href={wazeUrl(name, address)} target="_blank" rel="noopener noreferrer" className={small}>
-            <Navigation className="h-4 w-4 rotate-45" aria-hidden="true" />
-            Waze
-          </a>
+        <div className="mt-4 flex justify-center sm:justify-start">
           <CopyButton text={`${name}, ${address}`} className={small} />
         </div>
-        {map && <MapFrame lat={map.lat} lng={map.lng} name={name} showLinks={false} />}
       </div>
     </div>
   );
