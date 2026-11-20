@@ -10,21 +10,21 @@ export const invitation = {
   fullName: "Kenji Jaziel",
   parents: "Jessebel & Benjie",
   date: "DAY, DATE",
-  ceremonyTime: "CEREMONY TIME",
+  ceremonyTime: "9:30 AM",
   // Exact start / end used by the countdown and "Add to calendar".
   // PLACEHOLDER — replace with the real date & time (keep the +08:00 time-zone offset).
   startsAt: "2026-12-27T10:00:00+08:00",
   endsAt: "2026-12-27T15:00:00+08:00",
   church: {
     name: "Salvacion Barangay Chapel",
-    address: "CHURCH ADDRESS",
+    address: "Salvacion, Baao, Camarines Sur",
     // Exact pin from the Google Maps link you sent (Salvacion, Baao, Camarines Sur).
     lat: 13.4623477,
     lng: 123.3776472,
   },
   reception: {
     name: "RECEPTION VENUE",
-    address: "RECEPTION ADDRESS",
+    address: "RECEPTION ADDRESSZone",
     time: "RECEPTION TIME",
   },
   verse: {
