@@ -24,7 +24,7 @@ export const invitation = {
   },
   reception: {
     name: "RECEPTION VENUE",
-    address: "RECEPTION ADDRESSZone",
+    address: "Zone 2, Salvacion, Baao, Camarines Sur",
     time: "RECEPTION TIME",
   },
   verse: {
