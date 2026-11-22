@@ -1,4 +1,4 @@
-import kenjiPhoto from "@/assets/kenji-portrait.jpg.asset.json";
+import kenjiCutout from "@/assets/kenji-cutout.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Church, MapPin, PartyPopper, CalendarHeart, Clock, ExternalLink } from "lucide-react";
 
@@ -60,21 +60,18 @@ function Index() {
   );
 }
 
-/** Double-layered arch with champagne-gold foil trim */
+/** Kenji's transparent cutout — no frame, no background, just a soft glow */
 function PhotoArch() {
   return (
     <div className="relative">
-      <div aria-hidden="true" className="arch absolute -inset-5 bg-cream/50 blur-2xl" />
-      <div className="arch relative bg-gold-gradient p-[3px] shadow-glow">
-        <div className="arch bg-cream p-2.5">
-          <div className="arch bg-gold-gradient p-px">
-            <div className="arch relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-sky-soft">
-              <img src={kenjiPhoto.url} alt={`Baby ${inv.firstName}`} className="absolute inset-0 h-full w-full object-cover object-[50%_35%]" />
-              <div className="arch pointer-events-none absolute inset-3 border border-gold/50" />
-            </div>
-          </div>
-        </div>
-      </div>
+      <div aria-hidden="true" className="absolute -inset-6 rounded-full bg-sky-soft/70 blur-3xl" />
+      <img
+        src={kenjiCutout.url}
+        alt={`Baby ${inv.firstName}`}
+        width={678}
+        height={1000}
+        className="relative mx-auto w-full drop-shadow-[0_18px_30px_rgba(30,64,120,0.35)]"
+      />
     </div>
   );
 }
@@ -116,7 +113,6 @@ function Who() {
         </div>
 
         <div className="relative mx-auto w-full max-w-[16rem] sm:max-w-sm">
-          <Cross className="mx-auto mb-4 h-10 w-7" />
           <PhotoArch />
           <Tappable label="Tap the balloon for a sparkle" className="absolute -right-6 -top-6 w-14 sm:-right-14 sm:w-20">
             <img src={balloon} alt="" width={303} height={800} className="w-full animate-float" />
