@@ -34,7 +34,7 @@ export const invitation = {
   rsvp: {
     // Phone number guests send their RSVP to, with country code and no "+" (e.g. "639171234567").
     // Leave empty and guests will pick who to send it to.
-    phone: "",
+    phone: "639381825113",
     deadline: "Kindly let us know by [RSVP DATE]",
   },
   // Ninong / ninang lists — written first name first and sorted A–Z by first name.

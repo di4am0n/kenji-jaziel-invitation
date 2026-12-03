@@ -74,7 +74,7 @@ export function Rsvp() {
                 <button
                   type="button"
                   aria-label="One more guest"
-                  onClick={() => setGuests((g) => Math.min(20, g + 1))}
+                  onClick={() => setGuests((g) => Math.min(10, g + 1))}
                   className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-cream text-primary hover:bg-secondary"
                 >
                   <Plus className="h-4 w-4" />
