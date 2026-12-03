@@ -156,7 +156,7 @@ function Who() {
           receive the blessing of baptism.
         </p>
         <p className="mt-3 leading-relaxed text-foreground">
-          Please join Mommy, Daddy and me for a celebration filled with faith, love and happy memories.
+          Please join Mama, Papa and me for a celebration filled with faith, love and happy memories.
         </p>
       </div>
     </section>

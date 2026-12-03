@@ -101,15 +101,15 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
           </figure>
           <p className="font-display text-3xl italic sm:text-4xl">Dear {title},</p>
           <p>
-            Hi {title}! It's me, little {inv.firstName}. I may still be too small to say this out loud, so Mommy and
-            Daddy are helping me write this letter to you. 💙
+            Hi {title}! It's me, little {inv.firstName}. I may still be too small to say this out loud, so Mama and
+            Papa are helping me write this letter to you. 💙
           </p>
           <p>
             Soon I will be christened and welcomed into God's family, and I would love for you to be part of that
             special day — not just as a guest, but as my <strong>{role}</strong> ({roleEn}).
           </p>
           <p>
-            Mommy and Daddy chose you because you are kind, loving, and someone they truly trust. I would be so happy to
+            Mama and Papa chose you because you are kind, loving, and someone they truly trust. I would be so happy to
             have you guide me in faith, cheer me on as I grow, and be someone I can always run to.
           </p>
           <p>
@@ -123,7 +123,7 @@ export function GodparentLetter({ kind }: { kind: LetterKind }) {
         <div className="relative text-center">
           <p className="text-sm text-muted-foreground">With lots of love and tiny hugs,</p>
           <p className="mt-1 font-display text-3xl italic">{inv.fullName}</p>
-          <p className="mt-2 text-sm text-muted-foreground">with Mommy &amp; Daddy, {inv.parents}</p>
+          <p className="mt-2 text-sm text-muted-foreground">with Mama &amp; Papa, {inv.parents}</p>
         </div>
       </article>
       </div>
