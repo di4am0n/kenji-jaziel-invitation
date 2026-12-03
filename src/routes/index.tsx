@@ -19,6 +19,7 @@ import {
   Tappable,
 } from "@/components/invite/Decor";
 import { invitation as inv } from "@/lib/invitation";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -367,9 +368,9 @@ function Godparents() {
       <Star className="absolute left-6 top-14 h-5 w-5 animate-twinkle" />
       <div className="reveal relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="With love" title="My Godparents" subtitle="Chosen with love to guide me in faith." />
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
-          <NameList title="Ninongs" subtitle="Godfathers" names={inv.godfathers} />
-          <NameList title="Ninangs" subtitle="Godmothers" names={inv.godmothers} />
+        <div className="mt-14 grid gap-12 md:grid-cols-2">
+          <NameList title="Ninongs" subtitle="Godfathers" names={inv.godfathers} tilt="left" />
+          <NameList title="Ninangs" subtitle="Godmothers" names={inv.godmothers} tilt="right" />
         </div>
         <Tappable label="Tap the teddy for a sparkle" className="mx-auto mt-8 block w-28 sm:w-32">
           <img src={teddy} alt="" loading="lazy" width={678} height={800} className="w-full" />
@@ -379,27 +380,44 @@ function Godparents() {
   );
 }
 
-function NameList({ title, subtitle, names }: { title: string; subtitle: string; names: string[] }) {
+function NameList({
+  title,
+  subtitle,
+  names,
+  tilt,
+}: {
+  title: string;
+  subtitle: string;
+  names: string[];
+  tilt: "left" | "right";
+}) {
   return (
-    <div className="arch-soft bg-gold-gradient p-[2px] shadow-glow">
-      <div className="arch-soft relative bg-cream px-6 pb-8 pt-8 text-center">
-        <div className="arch-soft pointer-events-none absolute inset-2.5 border border-gold-deep/30" />
-        <LaurelCrest className="relative" />
-        <h3 className="relative mt-1 text-3xl font-semibold text-primary sm:text-4xl">{title}</h3>
-        <p className="relative text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">{subtitle}</p>
-        <ul className="relative mt-5">
-          {names.map((n) => (
-            <li key={n} className="relative py-3.5 font-display text-xl font-semibold text-primary">
-              <span aria-hidden="true" className="absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-gold-deep/60 to-transparent" />
-              <span
-                aria-hidden="true"
-                className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-gold-deep"
-              />
-              {n}
-            </li>
-          ))}
-        </ul>
+    <div
+      className={cn(
+        "note-paper relative rounded-[1.5rem] px-5 pb-7 pt-9 shadow-soft ring-1 ring-gold-deep/25 transition-transform duration-500 ease-out sm:px-7",
+        tilt === "left" ? "-rotate-[0.9deg] hover:rotate-0" : "rotate-[0.9deg] hover:rotate-0",
+      )}
+    >
+      {/* washi tape holding the note in place */}
+      <span
+        aria-hidden="true"
+        className="washi-tape absolute -top-3.5 left-1/2 h-7 w-28 -translate-x-1/2 -rotate-3 rounded-[3px] sm:w-32"
+      />
+      <div className="text-center">
+        <h3 className="text-3xl font-semibold text-primary sm:text-4xl">{title}</h3>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">{subtitle}</p>
       </div>
+      <StarDivider className="mt-3" />
+      <ul className="mt-2">
+        {names.map((n) => (
+          <li
+            key={n}
+            className="border-b border-gold-deep/20 py-3 text-center font-display text-xl font-semibold text-primary last:border-b-0 sm:text-2xl"
+          >
+            {n}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
