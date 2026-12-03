@@ -485,7 +485,7 @@ function Closing() {
       <Cloud className="-right-10 bottom-4 w-40 sm:w-56" />
       <LaurelCrest />
       <p className="mt-4 font-display text-2xl text-primary">With little hugs, {inv.fullName}</p>
-      <p className="mt-2 font-display text-lg text-foreground">Together with Mommy & Daddy, {inv.parents}</p>
+      <p className="mt-2 font-display text-lg text-foreground">Together with Mama & Papa, {inv.parents}</p>
       <p className="mt-6 font-display text-3xl italic text-primary sm:text-4xl">I can't wait to celebrate with you!</p>
       <a href="#who" className={`relative mt-8 ${pillGhost}`}>
         <span aria-hidden="true">↑</span> Back to top
