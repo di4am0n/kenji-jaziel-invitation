@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildRsvpMessage, getCountdown, googleCalendarUrl, whatsappUrl } from "@/lib/guest-tools";
+import { buildRsvpMessage, getCountdown, googleCalendarUrl, smsUrl, whatsappUrl } from "@/lib/guest-tools";
 
 const start = new Date("2026-12-27T10:00:00+08:00");
 const end = new Date("2026-12-27T15:00:00+08:00");
@@ -28,5 +28,13 @@ describe("guest links", () => {
     const base = { name: "Ana", guests: 3, note: "", babyName: "Kenji", date: "Sunday" };
     expect(buildRsvpMessage({ ...base, attending: true })).toContain("Number of guests: 3");
     expect(buildRsvpMessage({ ...base, attending: false })).not.toContain("Number of guests");
+  });
+});
+
+import { invitation } from "@/lib/invitation";
+describe("RSVP numbers", () => {
+  it("sends texts and WhatsApp replies to their own numbers", () => {
+    expect(smsUrl(invitation.rsvp.phone, "Hi")).toBe("sms:+639381825113?&body=Hi");
+    expect(whatsappUrl(invitation.rsvp.whatsapp, "Hi")).toBe("https://wa.me/639630953851?text=Hi");
   });
 });

@@ -96,7 +96,7 @@ export function Rsvp() {
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <a
-              href={whatsappUrl(inv.rsvp.phone, message)}
+              href={whatsappUrl(inv.rsvp.whatsapp, message)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-soft ring-1 ring-gold/70 transition-transform hover:-translate-y-0.5"
