@@ -31,7 +31,7 @@ describe("godparent lists", () => {
   });
 
   it("keeps both lists sorted alphabetically by first name", () => {
-    const firstNames = (names: string[]) => names.map((n) => n.split(" ")[0].toLowerCase());
+    const firstNames = (names: string[]) => names.map((n) => n.split(" ")[0]?.toLowerCase() ?? "");
     for (const names of [invitation.godfathers, invitation.godmothers]) {
       expect(firstNames(names)).toEqual([...firstNames(names)].sort());
     }
