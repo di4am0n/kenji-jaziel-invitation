@@ -55,7 +55,7 @@ export const invitation = {
     "Demelyn Condat",
     "Elmeerajh Judavar",
     "Jelina Baracena",
-    "John Alexa Bagayawa",
+    "Jahn Alexa Bagayawa",
     "Josephine Tanay",
     "Rogene Brizuela",
     "Sheine Joy Landagan",
