@@ -36,4 +36,14 @@ describe("godparent lists", () => {
       expect(firstNames(names)).toEqual([...firstNames(names)].sort());
     }
   });
+
+  // The godparents' attire palette is the four blues agreed on — no cream/off-white swatch.
+  it("shows the four agreed attire colours", () => {
+    expect(invitation.attire.palette).toEqual([
+      { name: "Baby Blue", hex: "#BFDBFE" },
+      { name: "Powder Blue", hex: "#D6E6F7" },
+      { name: "Dusty Blue", hex: "#8EAECF" },
+      { name: "Deep Navy", hex: "#1E3A5F" },
+    ]);
+  });
 });

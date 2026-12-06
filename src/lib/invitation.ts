@@ -60,6 +60,16 @@ export const invitation = {
     "Rogene Brizuela",
     "Sheine Joy Landagan",
   ],
+  // Attire color palette for ninong & ninang — soft blues that match the invite theme.
+  attire: {
+    note: "Sunday best / smart casual — light blue, dusty blue or navy.",
+    palette: [
+      { name: "Baby Blue", hex: "#BFDBFE" },
+      { name: "Powder Blue", hex: "#D6E6F7" },
+      { name: "Dusty Blue", hex: "#8EAECF" },
+      { name: "Deep Navy", hex: "#1E3A5F" },
+    ],
+  },
   // Add a shop / registry link to any gift to show a "See ideas" button on its card.
   gifts: [
     { img: giftMoney, label: "Monetary gift", link: "" },

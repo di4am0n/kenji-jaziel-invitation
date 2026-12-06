@@ -372,6 +372,7 @@ function Godparents() {
           <NameList title="Ninongs" subtitle="Godfathers" names={inv.godfathers} tilt="left" />
           <NameList title="Ninangs" subtitle="Godmothers" names={inv.godmothers} tilt="right" />
         </div>
+        <AttireCard />
         <Tappable label="Tap the teddy for a sparkle" className="mx-auto mt-8 block w-28 sm:w-32">
           <img src={teddy} alt="" loading="lazy" width={678} height={800} className="w-full" />
         </Tappable>
@@ -418,6 +419,39 @@ function NameList({
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/* ---------- ATTIRE PALETTE ---------- */
+function AttireCard() {
+  return (
+    <div className="note-paper relative mx-auto mt-14 max-w-2xl rounded-[1.5rem] px-5 pb-8 pt-10 shadow-soft ring-1 ring-gold-deep/25 sm:px-8">
+      {/* washi tape holding the note in place */}
+      <span
+        aria-hidden="true"
+        className="washi-tape absolute -top-3.5 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2 rounded-[3px] sm:w-32"
+      />
+      <div className="text-center">
+        <h3 className="text-3xl font-semibold text-primary sm:text-4xl">Attire &amp; Color Palette</h3>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+          For my Ninongs &amp; Ninangs
+        </p>
+      </div>
+      <StarDivider className="mt-3" />
+      <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+        {inv.attire.palette.map((c) => (
+          <li key={c.hex} className="flex flex-col items-center gap-3 text-center">
+            <span
+              aria-hidden="true"
+              className="h-16 w-16 rounded-full shadow-soft ring-1 ring-gold-deep/45 sm:h-20 sm:w-20"
+              style={{ backgroundColor: c.hex }}
+            />
+            <span className="text-sm font-medium leading-snug text-primary">{c.name}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-7 text-center text-sm italic leading-relaxed text-foreground">{inv.attire.note}</p>
     </div>
   );
 }
