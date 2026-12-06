@@ -62,7 +62,6 @@ export const invitation = {
   ],
   // Attire color palette for ninong & ninang — soft blues that match the invite theme.
   attire: {
-    note: "Sunday best / smart casual — light blue, dusty blue or navy.",
     palette: [
       { name: "Baby Blue", hex: "#BFDBFE" },
       { name: "Powder Blue", hex: "#D6E6F7" },

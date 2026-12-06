@@ -426,12 +426,7 @@ function NameList({
 /* ---------- ATTIRE PALETTE ---------- */
 function AttireCard() {
   return (
-    <div className="note-paper relative mx-auto mt-14 max-w-2xl rounded-[1.5rem] px-5 pb-8 pt-10 shadow-soft ring-1 ring-gold-deep/25 sm:px-8">
-      {/* washi tape holding the note in place */}
-      <span
-        aria-hidden="true"
-        className="washi-tape absolute -top-3.5 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2 rounded-[3px] sm:w-32"
-      />
+    <div className="mx-auto mt-12 max-w-2xl">
       <div className="text-center">
         <h3 className="text-3xl font-semibold text-primary sm:text-4xl">Attire &amp; Color Palette</h3>
         <p className="mt-1 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
@@ -439,19 +434,15 @@ function AttireCard() {
         </p>
       </div>
       <StarDivider className="mt-3" />
-      <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+      <div aria-hidden="true" className="mt-5 flex items-center justify-center gap-2.5 sm:gap-3.5">
         {inv.attire.palette.map((c) => (
-          <li key={c.hex} className="flex flex-col items-center gap-3 text-center">
-            <span
-              aria-hidden="true"
-              className="h-16 w-16 rounded-full shadow-soft ring-1 ring-gold-deep/45 sm:h-20 sm:w-20"
-              style={{ backgroundColor: c.hex }}
-            />
-            <span className="text-sm font-medium leading-snug text-primary">{c.name}</span>
-          </li>
+          <span
+            key={c.hex}
+            className="h-12 w-12 rounded-full shadow-soft ring-1 ring-gold-deep/45 sm:h-16 sm:w-16"
+            style={{ backgroundColor: c.hex }}
+          />
         ))}
-      </ul>
-      <p className="mt-7 text-center text-sm italic leading-relaxed text-foreground">{inv.attire.note}</p>
+      </div>
     </div>
   );
 }
