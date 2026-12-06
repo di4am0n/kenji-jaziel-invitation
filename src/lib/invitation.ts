@@ -64,8 +64,8 @@ export const invitation = {
   gifts: [
     { img: giftMoney, label: "Monetary gift", link: "" },
     { img: giftClothes, label: "Baby clothes & soft blankets", link: "" },
-    { img: giftDiapers, label: "Diapers", link: "" },
-    { img: giftWipes, label: "Baby wipes", link: "" },
+    { img: giftDiapers, label: "Unilove Diaper\n(sizes M-L)", link: "" },
+    { img: giftWipes, label: "Unilove unscented\nbaby wipes", link: "" },
   ],
 };
 
