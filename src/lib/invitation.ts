@@ -23,7 +23,7 @@ export const invitation = {
     lng: 123.3776472,
   },
   reception: {
-    name: "RECEPTION VENUE",
+    name: "Belches - Batan Residence",
     address: "Zone 2, Salvacion, Baao, Camarines Sur",
     time: "12:00 NN",
   },
