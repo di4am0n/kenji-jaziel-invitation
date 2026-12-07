@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import kenjiCutout from "@/assets/kenji-cutout.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Church, MapPin, PartyPopper, CalendarHeart, Clock, ExternalLink } from "lucide-react";
@@ -44,7 +47,8 @@ function Index() {
   return (
     <>
       <EnvelopeIntro />
-      <main className="relative overflow-hidden">
+      <main className="invitation-story relative isolate overflow-hidden">
+        <AmbientStardust />
         <Who />
         <What />
         <When />
@@ -61,6 +65,14 @@ function Index() {
 }
 
 /** Kenji's transparent cutout — no frame, no background, just a soft glow */
+function AmbientStardust() {
+  return (
+    <div className="ambient-stardust pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      {Array.from({ length: 16 }, (_, i) => <span key={i} />)}
+    </div>
+  );
+}
+
 function PhotoArch() {
   return (
     <div className="relative">
@@ -138,7 +150,7 @@ function Who() {
       </div>
 
       {/* Little message */}
-      <div className="reveal relative mx-auto mt-16 max-w-xl rounded-3xl border border-cream/80 bg-cream/80 px-6 py-10 text-center shadow-glow backdrop-blur-md sm:px-10">
+      <div className="reveal keepsake-note relative mx-auto mt-20 max-w-xl px-6 pb-10 pt-14 text-center sm:px-10">
         <img
           src={teddy}
           alt=""
@@ -148,6 +160,7 @@ function Who() {
           height={800}
           className="absolute -left-4 -top-14 w-20 sm:-left-10 sm:w-24"
         />
+        <span aria-hidden="true" className="monogram-seal absolute -top-7 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full font-display text-2xl font-semibold text-primary">KJ</span>
         <h2 className="text-4xl font-medium leading-tight text-primary sm:text-5xl">A little message from me</h2>
         <CrossDivider className="mt-3" />
         <p className="mt-5 leading-relaxed text-foreground">
@@ -165,7 +178,7 @@ function Who() {
 /* ---------- WHAT ---------- */
 function What() {
   return (
-    <section id="what" className="relative bg-sky-soft px-5 py-16">
+    <section id="what" className="storybook-band relative bg-sky-soft px-5 py-20">
       <Cloud className="-right-14 top-6 w-40 sm:w-56" />
       <Star className="absolute left-8 top-10 h-5 w-5 animate-twinkle" />
       <div className="reveal relative mx-auto max-w-3xl">
@@ -219,25 +232,22 @@ function When() {
       <Cloud className="-left-12 bottom-6 w-40 sm:w-56" />
       <div className="reveal relative mx-auto max-w-xl">
         <SectionTitle eyebrow="When" title="Save the date" />
-        <div className="mt-8">
-          <Countdown />
-        </div>
-        <div className="mt-6 rounded-[2rem] bg-gold-gradient p-[2px] shadow-glow">
-          <div className="rounded-[calc(2rem-2px)] bg-cream p-2">
-            <div className="rounded-[1.6rem] border border-dashed border-gold-deep/40 px-6 py-8 text-center">
-              <CalendarHeart className="mx-auto h-9 w-9 text-gold-deep" aria-hidden="true" />
-              <p className="mt-3 text-2xl font-bold tracking-wide text-primary sm:text-3xl">{inv.date}</p>
-              <div className="mx-auto my-6 h-px w-24 bg-linear-to-r from-transparent via-gold-deep to-transparent" />
-              <div className="grid gap-6 sm:grid-cols-2">
-                <TimeRow label="Ceremony" value={inv.ceremonyTime} />
-                <TimeRow label="Reception" value={inv.reception.time} />
-              </div>
-              <div className="mt-8">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                  Add to your calendar
-                </p>
-                <AddToCalendar />
-              </div>
+        <div className="keepsake-ticket relative mt-10 px-5 py-8 sm:px-8">
+          <div className="ticket-countdown pb-7">
+            <Countdown />
+          </div>
+          <div className="ticket-perforation relative my-1" aria-hidden="true" />
+          <div className="pt-7 text-center">
+            <CalendarHeart className="mx-auto h-9 w-9 text-gold-deep" aria-hidden="true" />
+            <p className="mt-3 text-2xl font-bold text-primary sm:text-3xl">{inv.date}</p>
+            <div className="mx-auto my-6 h-px w-24 bg-linear-to-r from-transparent via-gold-deep to-transparent" />
+            <div className="grid gap-6 sm:grid-cols-2">
+              <TimeRow label="Ceremony" value={inv.ceremonyTime} />
+              <TimeRow label="Reception" value={inv.reception.time} />
+            </div>
+            <div className="mt-8">
+              <p className="mb-3 text-xs font-semibold uppercase text-muted-foreground">Add to your calendar</p>
+              <AddToCalendar />
             </div>
           </div>
         </div>
@@ -261,12 +271,12 @@ function TimeRow({ label, value }: { label: string; value: string }) {
 /* ---------- WHERE ---------- */
 function Where() {
   return (
-    <section id="where" className="relative bg-sky-soft px-5 py-16">
+    <section id="where" className="storybook-band relative bg-sky-soft px-5 py-20">
       <Cloud className="-right-10 top-10 w-36 sm:w-52" />
       <Star className="absolute left-5 top-6 h-5 w-5 animate-twinkle" />
       <div className="reveal relative mx-auto max-w-xl">
         <SectionTitle eyebrow="Where" title="Celebrate with me" />
-        <div className="mt-10 rounded-[2rem] border border-cream/80 bg-cream/85 p-6 shadow-glow backdrop-blur-md sm:p-8">
+        <div className="venue-stationery mt-10 rounded-2xl p-6 sm:p-8">
           <VenueBlock
             icon={<Church className="h-7 w-7" />}
             label="Ceremony"
@@ -369,7 +379,7 @@ function Why() {
 /* ---------- GODPARENTS ---------- */
 function Godparents() {
   return (
-    <section id="godparents" className="relative bg-sky-soft px-5 py-16">
+    <section id="godparents" className="storybook-band relative bg-sky-soft px-5 py-20">
       <Cloud className="-right-12 top-4 w-40 sm:w-60" />
       <Star className="absolute left-6 top-14 h-5 w-5 animate-twinkle" />
       <div className="reveal relative mx-auto max-w-4xl">
@@ -440,16 +450,36 @@ function AttireCard() {
         </p>
       </div>
       <StarDivider className="mt-3" />
-      <div aria-hidden="true" className="mt-5 flex items-center justify-center gap-2.5 sm:gap-3.5">
-        {inv.attire.palette.map((c) => (
-          <span
-            key={c.hex}
-            className="swatch-relief h-12 w-12 shrink-0 rounded-full sm:h-16 sm:w-16"
-            style={{ backgroundColor: c.hex }}
-          />
+      <div className="mt-5 flex items-center justify-center gap-2.5 sm:gap-3.5">
+        {inv.attire.palette.map((c, i) => (
+          <AttireSwatch key={c.name} name={c.name} tone={swatchTones[i] ?? "attire-baby-blue"} />
         ))}
       </div>
     </div>
+  );
+}
+
+const swatchTones = ["attire-baby-blue", "attire-powder-blue", "attire-dusty-blue", "attire-deep-navy"];
+
+function AttireSwatch({ name, tone }: { name: string; tone: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label={name}
+          onPointerEnter={(event) => { if (event.pointerType === "mouse") setOpen(true); }}
+          onPointerLeave={(event) => { if (event.pointerType === "mouse") setOpen(false); }}
+          className={cn("swatch-relief h-12 w-12 shrink-0 rounded-full p-0 transition-transform hover:-translate-y-1 focus-visible:-translate-y-1 sm:h-16 sm:w-16", tone)}
+        />
+      </PopoverTrigger>
+      <PopoverContent side="bottom" sideOffset={12} onOpenAutoFocus={(event) => event.preventDefault()} className="w-auto rounded-full border-gold/50 px-4 py-2 text-xs font-medium text-primary shadow-soft">
+        {name}
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -474,9 +504,9 @@ function Gifts() {
           {inv.gifts.map((g) => (
             <li
               key={g.label}
-              className="group arch-soft relative bg-gold-gradient p-[2px] shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow"
+              className="gift-foil group arch-soft relative bg-gold-gradient p-[2px] shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow"
             >
-              <div className="arch-soft relative flex h-full flex-col items-center bg-cream px-3 pb-5 pt-8 text-center">
+              <div className="gift-paper arch-soft relative flex h-full flex-col items-center bg-cream px-3 pb-5 pt-8 text-center">
                 <Star className="absolute -top-4 left-1/2 h-7 w-7 -translate-x-1/2" />
                 <img
                   src={g.img}

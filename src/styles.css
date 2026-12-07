@@ -273,3 +273,150 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; }
 }
+
+/* Invitation-only stationery treatments; the separate letters stay unchanged. */
+:root {
+  --attire-baby-blue: #BFDBFE;
+  --attire-powder-blue: #D6E6F7;
+  --attire-dusty-blue: #8EAECF;
+  --attire-deep-navy: #1E3A5F;
+  --gradient-paper: repeating-linear-gradient(35deg, color-mix(in oklab, var(--gold) 6%, transparent) 0 1px, transparent 1px 5px);
+  --gradient-foil-shine: linear-gradient(110deg, transparent 30%, color-mix(in oklab, var(--cream) 65%, transparent) 48%, transparent 65%);
+  --shadow-paper: inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent), inset 0 0 0 7px var(--cream), inset 0 0 0 8px color-mix(in oklab, var(--gold) 22%, transparent), 0 16px 35px -22px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.storybook-band::before,
+.storybook-band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  pointer-events: none;
+  background: var(--sky);
+  mask: radial-gradient(ellipse 26px 18px at 26px 18px, transparent 96%, var(--primary) 100%) 0 0 / 52px 18px repeat-x;
+}
+.storybook-band::before { top: 0; }
+.storybook-band::after { bottom: 0; transform: rotate(180deg); }
+
+.keepsake-note {
+  background-color: var(--cream);
+  background-image: var(--gradient-paper);
+  box-shadow: var(--shadow-paper);
+  border-radius: 8px;
+}
+.keepsake-note::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--cream);
+  mask: linear-gradient(135deg, var(--primary) 25%, transparent 25%) 0 0 / 10px 10px, linear-gradient(225deg, var(--primary) 25%, transparent 25%) 0 0 / 10px 10px;
+}
+.monogram-seal {
+  background: var(--gradient-gold);
+  box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--cream) 45%, transparent), inset 0 0 0 5px var(--gold-deep), var(--shadow-soft);
+  text-shadow: 0 1px var(--cream);
+}
+.keepsake-ticket {
+  border-radius: 16px;
+  background: var(--gradient-paper), var(--cream);
+  box-shadow: var(--shadow-paper);
+}
+.ticket-perforation {
+  border-top: 1px dashed color-mix(in oklab, var(--gold-deep) 55%, transparent);
+}
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sky);
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+}
+.ticket-perforation::before { left: -34px; }
+.ticket-perforation::after { right: -34px; }
+.ticket-countdown [role="timer"] > div {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.ticket-countdown [role="timer"] > div + div {
+  border-left: 1px solid color-mix(in oklab, var(--gold) 40%, transparent);
+}
+.venue-stationery {
+  background: var(--gradient-paper), var(--cream);
+  box-shadow: var(--shadow-paper);
+}
+.attire-baby-blue { background-color: var(--attire-baby-blue); }
+.attire-powder-blue { background-color: var(--attire-powder-blue); }
+.attire-dusty-blue { background-color: var(--attire-dusty-blue); }
+.attire-deep-navy { background-color: var(--attire-deep-navy); }
+.swatch-relief:hover { background-image: var(--gradient-swatch-relief); }
+
+.gift-paper {
+  background-image: var(--gradient-paper);
+  box-shadow: inset 0 2px 3px var(--cream), inset 0 -4px 9px color-mix(in oklab, var(--gold) 15%, transparent);
+  overflow: hidden;
+}
+.gift-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--gradient-foil-shine);
+  transform: translateX(-120%);
+}
+.gift-foil:is(:hover, :active, :focus-within) .gift-paper::after {
+  animation: foil-sweep 1.2s ease-out;
+}
+.keepsake-ticket:hover { box-shadow: var(--shadow-paper), var(--shadow-soft); }
+@keyframes foil-sweep { to { transform: translateX(120%); } }
+
+.ambient-stardust span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--gold-deep);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.35;
+  animation: stardust-drift 12s ease-in-out infinite alternate;
+}
+.ambient-stardust span:nth-child(4n + 1) { left: 5%; }
+.ambient-stardust span:nth-child(4n + 2) { left: 92%; animation-delay: -4s; }
+.ambient-stardust span:nth-child(4n + 3) { left: 14%; animation-delay: -8s; }
+.ambient-stardust span:nth-child(4n) { left: 83%; animation-delay: -2s; }
+.ambient-stardust span:nth-child(1) { top: 3%; }
+.ambient-stardust span:nth-child(2) { top: 9%; }
+.ambient-stardust span:nth-child(3) { top: 15%; }
+.ambient-stardust span:nth-child(4) { top: 21%; }
+.ambient-stardust span:nth-child(5) { top: 27%; }
+.ambient-stardust span:nth-child(6) { top: 33%; }
+.ambient-stardust span:nth-child(7) { top: 39%; }
+.ambient-stardust span:nth-child(8) { top: 45%; }
+.ambient-stardust span:nth-child(9) { top: 51%; }
+.ambient-stardust span:nth-child(10) { top: 57%; }
+.ambient-stardust span:nth-child(11) { top: 63%; }
+.ambient-stardust span:nth-child(12) { top: 69%; }
+.ambient-stardust span:nth-child(13) { top: 75%; }
+.ambient-stardust span:nth-child(14) { top: 81%; }
+.ambient-stardust span:nth-child(15) { top: 87%; }
+.ambient-stardust span:nth-child(16) { top: 93%; }
+@keyframes stardust-drift {
+  from { transform: translate(0, 0) rotate(0); opacity: 0.18; }
+  to { transform: translate(12px, -28px) rotate(35deg); opacity: 0.5; }
+}
+@media (min-width: 640px) {
+  .ticket-perforation::before { left: -46px; }
+  .ticket-perforation::after { right: -46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invitation-story *, .invitation-story *::before, .invitation-story *::after { transition: none !important; }
+}
