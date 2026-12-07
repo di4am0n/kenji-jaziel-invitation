@@ -343,11 +343,11 @@ function Why() {
           title="A gift from above"
           subtitle="We're giving thanks for this little blessing and welcoming him into the faith — and we'd love you there."
         />
-        <div className="arch-soft relative mx-auto mt-12 max-w-xs bg-gold-gradient p-[3px] shadow-glow">
-          <figure className="arch-soft relative flex min-h-72 flex-col items-center justify-center bg-cream px-6 pb-10 pt-14 text-center">
+        <div className="arch-soft relative mx-auto mt-12 max-w-72 bg-gold-gradient p-[3px] shadow-glow">
+          <figure className="arch-soft relative flex min-h-64 flex-col items-center justify-center bg-cream px-5 pb-8 pt-12 text-center">
             <div className="arch-soft pointer-events-none absolute inset-2.5 border border-dashed border-gold-deep/40" />
             <Star className="absolute -top-5 left-1/2 h-9 w-9 -translate-x-1/2 fill-gold-deep" />
-            <blockquote className="relative font-display text-3xl italic leading-snug text-primary">
+            <blockquote className="relative font-display text-2xl italic leading-snug text-primary">
               “{inv.verse.text}”
             </blockquote>
             <figcaption className="relative mt-4 text-sm font-medium text-foreground">{inv.verse.ref}</figcaption>
