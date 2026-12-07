@@ -436,7 +436,7 @@ function AttireCard() {
         {inv.attire.palette.map((c) => (
           <span
             key={c.hex}
-            className="h-12 w-12 rounded-full shadow-soft ring-1 ring-gold-deep/45 sm:h-16 sm:w-16"
+            className="swatch-relief h-12 w-12 shrink-0 rounded-full sm:h-16 sm:w-16"
             style={{ backgroundColor: c.hex }}
           />
         ))}

@@ -96,6 +96,8 @@
   --gradient-sky-soft: linear-gradient(180deg, oklch(0.955 0.02 243), oklch(0.93 0.03 245));
   --shadow-soft: 0 18px 40px -22px color-mix(in oklab, var(--primary) 40%, transparent);
   --shadow-frame: 0 0 0 10px color-mix(in oklab, var(--accent) 35%, transparent), 0 24px 50px -24px color-mix(in oklab, var(--primary) 45%, transparent);
+  --gradient-swatch-relief: linear-gradient(145deg, color-mix(in oklab, var(--cream) 55%, transparent), transparent 45%, color-mix(in oklab, var(--primary) 25%, transparent));
+  --shadow-swatch-relief: inset 0 2px 3px color-mix(in oklab, var(--cream) 75%, transparent), inset 0 -3px 5px color-mix(in oklab, var(--primary) 25%, transparent), 0 5px 0 -1px color-mix(in oklab, var(--primary) 45%, var(--sky-deep)), 0 9px 12px -3px color-mix(in oklab, var(--primary) 35%, transparent);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -166,6 +168,11 @@
 }
 @utility shadow-frame {
   box-shadow: var(--shadow-frame);
+}
+@utility swatch-relief {
+  background-image: var(--gradient-swatch-relief);
+  box-shadow: var(--shadow-swatch-relief);
+  border: 1px solid color-mix(in oklab, var(--primary) 25%, transparent);
 }
 /* Arched photo / card frame like the original design */
 @utility bg-gold-gradient {
