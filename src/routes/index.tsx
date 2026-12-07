@@ -343,16 +343,24 @@ function Why() {
           title="A gift from above"
           subtitle="We're giving thanks for this little blessing and welcoming him into the faith — and we'd love you there."
         />
-        <div className="arch-soft relative mx-auto mt-12 max-w-72 bg-gold-gradient p-[3px] shadow-glow">
-          <figure className="arch-soft relative flex min-h-64 flex-col items-center justify-center bg-cream px-5 pb-8 pt-12 text-center">
-            <div className="arch-soft pointer-events-none absolute inset-2.5 border border-dashed border-gold-deep/40" />
-            <Star className="absolute -top-5 left-1/2 h-9 w-9 -translate-x-1/2 fill-gold-deep" />
-            <blockquote className="relative font-display text-2xl italic leading-snug text-primary">
-              “{inv.verse.text}”
-            </blockquote>
-            <figcaption className="relative mt-4 text-sm font-medium text-foreground">{inv.verse.ref}</figcaption>
-          </figure>
-        </div>
+        <figure className="relative mx-auto mt-10 max-w-md text-center sm:mt-12">
+          <div aria-hidden="true" className="mx-auto mb-7 flex w-40 items-center justify-center gap-3">
+            <span className="h-px flex-1 bg-gold-deep/60" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-gold-deep" />
+            <span className="h-px flex-1 bg-gold-deep/60" />
+          </div>
+          <blockquote className="font-display text-3xl font-medium italic leading-snug text-primary sm:text-4xl">
+            “{inv.verse.text}”
+          </blockquote>
+          <figcaption className="mt-5 text-xs font-medium uppercase text-muted-foreground">
+            {inv.verse.ref}
+          </figcaption>
+          <div aria-hidden="true" className="mx-auto mt-7 flex w-40 items-center justify-center gap-3">
+            <span className="h-px flex-1 bg-gold-deep/60" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-gold-deep" />
+            <span className="h-px flex-1 bg-gold-deep/60" />
+          </div>
+        </figure>
       </div>
     </section>
   );
