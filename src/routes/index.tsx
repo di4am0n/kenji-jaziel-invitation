@@ -20,7 +20,7 @@ import {
   StarDivider,
   Tappable,
 } from "@/components/invite/Decor";
-import { invitation as inv, mapsPinUrl } from "@/lib/invitation";
+import { invitation as inv } from "@/lib/invitation";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -295,7 +295,6 @@ function Where() {
             name={inv.reception.name}
             address={inv.reception.address}
             time={inv.reception.time}
-            copyText={mapsPinUrl(inv.reception.lat, inv.reception.lng)}
           />
         </div>
       </div>
@@ -309,14 +308,12 @@ function VenueBlock({
   name,
   address,
   time,
-  copyText,
 }: {
   icon: React.ReactNode;
   label: string;
   name: string;
   address: string;
   time: string;
-  copyText?: string;
 }) {
   const small =
     "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-primary/25 bg-cream px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary";
@@ -337,7 +334,7 @@ function VenueBlock({
           {time}
         </p>
         <div className="mt-4 flex justify-center sm:justify-start">
-          <CopyButton text={copyText ?? `${name}, ${address}`} className={small} />
+          <CopyButton text={`${name}, ${address}`} className={small} />
         </div>
       </div>
     </div>

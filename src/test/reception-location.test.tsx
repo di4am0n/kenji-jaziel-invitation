@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CopyButton } from "@/components/invite/GuestTools";
-import { invitation, mapsPinUrl } from "@/lib/invitation";
+import { invitation } from "@/lib/invitation";
 
 afterEach(() => {
   cleanup();
@@ -25,15 +25,15 @@ describe("venue copy actions", () => {
     expect(invitation.reception.lng).toBeCloseTo(123 + 22 / 60 + 41.7 / 3600, 7);
   });
 
-  it("copies the reception as the exact-pin Maps link so it locates the spot", async () => {
-    const writeText = copyVenue(mapsPinUrl(invitation.reception.lat, invitation.reception.lng));
+  it("copies the reception as plain venue + address text", async () => {
+    const writeText = copyVenue(`${invitation.reception.name}, ${invitation.reception.address}`);
     expect(writeText).toHaveBeenCalledWith(
-      "https://www.google.com/maps/search/?api=1&query=13.4616111,123.37825",
+      "Belches - Batan Residence, Zone 2, Salvacion, Baao, Camarines Sur",
     );
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied!" })).toBeInTheDocument());
   });
 
-  it("copies the ceremony as plain venue + address text", async () => {
+  it("copies the ceremony the same way", async () => {
     const writeText = copyVenue(`${invitation.church.name}, ${invitation.church.address}`);
     expect(writeText).toHaveBeenCalledWith("Salvacion Barangay Chapel, Salvacion, Baao, Camarines Sur");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied!" })).toBeInTheDocument());
