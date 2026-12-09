@@ -36,3 +36,4 @@ use the editor.
 - Venue maps and map-link buttons (Google Maps / Get directions / Waze) were removed at the user's request on 2026-11-20 — venue cards show name, address, time and a copy-address button only. Do not re-add a map unless asked; `src/lib/invitation.ts` still holds each venue's `lat`/`lng` and the key-free Google map URL helpers if one is ever wanted again.
 - Invitation stationery effects are scoped to the invitation page and semantic global CSS tokens; keep letter styling independent so visual invitation updates cannot change downloadable letters.
 - Attire swatches use the shared Button and Radix Popover for mouse, keyboard, and touch labels; preserve the compact background-free palette layout.
+- CopyButton accepts an optional location URL and opens it synchronously before copying the address plus URL, preserving mobile popup gestures without adding separate map controls.

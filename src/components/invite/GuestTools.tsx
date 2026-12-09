@@ -3,6 +3,7 @@ import { CalendarPlus, Check, Copy } from "lucide-react";
 import { invitation as inv } from "@/lib/invitation";
 import { getCountdown, googleCalendarUrl } from "@/lib/guest-tools";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 function useNow() {
   const [now, setNow] = useState<number | null>(null);
@@ -103,26 +104,35 @@ export function AddToCalendar() {
   );
 }
 
-export function CopyButton({ text, className }: { text: string; className?: string }) {
+export function CopyButton({ text, className, openUrl }: {
+  text: string;
+  className?: string;
+  openUrl?: string | undefined;
+}) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
+    // Keep opening inside the guest's tap, before clipboard work can consume the gesture.
+    if (openUrl) window.open(openUrl, "_blank", "noopener,noreferrer");
+    const copyText = openUrl ? `${text}\n${openUrl}` : text;
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(copyText);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = text;
+      ta.value = copyText;
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
+      const success = document.execCommand("copy");
       ta.remove();
+      if (!success) return;
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button type="button" onClick={copy} className={className} aria-live="polite">
+    <Button type="button" variant="ghost" onClick={copy} className={className} aria-live="polite"
+      title={openUrl ? "Copy address and open reception location" : "Copy address"}>
       {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
       {copied ? "Copied!" : "Copy address"}
-    </button>
+    </Button>
   );
 }

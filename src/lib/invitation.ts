@@ -26,6 +26,9 @@ export const invitation = {
     name: "Belches - Batan Residence",
     address: "Zone 2, Salvacion, Baao, Camarines Sur",
     time: "12:00 NN",
+    // 13°27'41.8"N 123°22'41.7"E — confirmed reception pin.
+    lat: 13.4616111,
+    lng: 123.37825,
   },
   verse: {
     text: "Every good and perfect gift is from above.",
