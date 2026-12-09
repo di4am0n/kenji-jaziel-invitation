@@ -17,20 +17,15 @@ describe("reception location", () => {
     expect(url.searchParams.get("query")).toBe("13.4616111,123.37825");
   });
 
-  it("opens the reception pin immediately and copies the address with its link", async () => {
+  it("copies only the reception pin link without opening Maps", async () => {
     const open = vi.spyOn(window, "open").mockReturnValue(null);
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", { clipboard: { writeText } });
     const url = mapsPinUrl(invitation.reception.lat, invitation.reception.lng);
-    const address = `${invitation.reception.name}, ${invitation.reception.address}`;
-    render(<CopyButton text={address} openUrl={url} />);
+    render(<CopyButton text={url} />);
     fireEvent.click(screen.getByRole("button", { name: "Copy address" }));
-    expect(open).toHaveBeenCalledWith(url, "_blank", "noopener,noreferrer");
-    expect(writeText).toHaveBeenCalledWith(`${address}\n${url}`);
-    const openOrder = open.mock.invocationCallOrder[0];
-    const copyOrder = writeText.mock.invocationCallOrder[0];
-    if (openOrder === undefined || copyOrder === undefined) throw new Error("Both guest actions must run");
-    expect(openOrder).toBeLessThan(copyOrder);
+    expect(open).not.toHaveBeenCalled();
+    expect(writeText).toHaveBeenCalledWith("https://www.google.com/maps/search/?api=1&query=13.4616111,123.37825");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied!" })).toBeInTheDocument());
   });
 

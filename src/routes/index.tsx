@@ -295,7 +295,7 @@ function Where() {
             name={inv.reception.name}
             address={inv.reception.address}
             time={inv.reception.time}
-            openUrl={mapsPinUrl(inv.reception.lat, inv.reception.lng)}
+            copyText={mapsPinUrl(inv.reception.lat, inv.reception.lng)}
           />
         </div>
       </div>
@@ -309,14 +309,14 @@ function VenueBlock({
   name,
   address,
   time,
-  openUrl,
+  copyText,
 }: {
   icon: React.ReactNode;
   label: string;
   name: string;
   address: string;
   time: string;
-  openUrl?: string;
+  copyText?: string;
 }) {
   const small =
     "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-primary/25 bg-cream px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary";
@@ -337,7 +337,7 @@ function VenueBlock({
           {time}
         </p>
         <div className="mt-4 flex justify-center sm:justify-start">
-          <CopyButton text={`${name}, ${address}`} className={small} openUrl={openUrl} />
+          <CopyButton text={copyText ?? `${name}, ${address}`} className={small} />
         </div>
       </div>
     </div>

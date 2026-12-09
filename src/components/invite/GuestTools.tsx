@@ -104,21 +104,17 @@ export function AddToCalendar() {
   );
 }
 
-export function CopyButton({ text, className, openUrl }: {
+export function CopyButton({ text, className }: {
   text: string;
   className?: string;
-  openUrl?: string | undefined;
 }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    // Keep opening inside the guest's tap, before clipboard work can consume the gesture.
-    if (openUrl) window.open(openUrl, "_blank", "noopener,noreferrer");
-    const copyText = openUrl ? `${text}\n${openUrl}` : text;
     try {
-      await navigator.clipboard.writeText(copyText);
+      await navigator.clipboard.writeText(text);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = copyText;
+      ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       const success = document.execCommand("copy");
@@ -130,7 +126,7 @@ export function CopyButton({ text, className, openUrl }: {
   };
   return (
     <Button type="button" variant="ghost" onClick={copy} className={className} aria-live="polite"
-      title={openUrl ? "Copy address and open reception location" : "Copy address"}>
+      title="Copy address">
       {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
       {copied ? "Copied!" : "Copy address"}
     </Button>
