@@ -6,3 +6,4 @@
 - [x] Verify invitation interactions and phone/desktop layouts.
 - [x] Make the reception copy action copy plain address text like the chapel's; verify on phone and desktop.
 - [x] Make the reception copy action copy its exact pin coordinates (13.4616111, 123.37825); verify on phone and desktop.
+- [x] Point the reception venue at Plus Code F96H+W3J (13.4623281, 123.3776281) and copy that pin; verify on phone and desktop.

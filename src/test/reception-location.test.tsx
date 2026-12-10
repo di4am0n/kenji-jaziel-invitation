@@ -20,14 +20,15 @@ const copyVenue = (text: string) => {
 };
 
 describe("venue copy actions", () => {
-  it("keeps the confirmed reception pin 13°27'41.8\"N 123°22'41.7\"E in the invitation data", () => {
-    expect(invitation.reception.lat).toBeCloseTo(13 + 27 / 60 + 41.8 / 3600, 7);
-    expect(invitation.reception.lng).toBeCloseTo(123 + 22 / 60 + 41.7 / 3600, 7);
+  it("keeps the reception at Plus Code F96H+W3J (13.4623281, 123.3776281)", () => {
+    expect(invitation.reception.address).toBe("F96H+W3J, Baao, Camarines Sur");
+    expect(invitation.reception.lat).toBeCloseTo(13.4623281, 7);
+    expect(invitation.reception.lng).toBeCloseTo(123.3776281, 7);
   });
 
   it("copies the reception as its exact pin coordinates so Maps lands on the spot", async () => {
     const writeText = copyVenue(`${invitation.reception.lat}, ${invitation.reception.lng}`);
-    expect(writeText).toHaveBeenCalledWith("13.4616111, 123.37825");
+    expect(writeText).toHaveBeenCalledWith("13.4623281, 123.3776281");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied!" })).toBeInTheDocument());
   });
 
