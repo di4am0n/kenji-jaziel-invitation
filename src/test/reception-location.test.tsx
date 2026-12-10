@@ -20,14 +20,14 @@ const copyVenue = (text: string) => {
 };
 
 describe("venue copy actions", () => {
-  it("keeps the confirmed reception pin 13°27'41.8\"N 123°22'41.7\"E in the invitation data", () => {
-    expect(invitation.reception.lat).toBeCloseTo(13 + 27 / 60 + 41.8 / 3600, 7);
-    expect(invitation.reception.lng).toBeCloseTo(123 + 22 / 60 + 41.7 / 3600, 7);
+  it("keeps the reception pin from the shared Google Maps link in the invitation data", () => {
+    expect(invitation.reception.lat).toBeCloseTo(13.4594914, 7);
+    expect(invitation.reception.lng).toBeCloseTo(123.3756457, 7);
   });
 
   it("copies the reception as its exact pin coordinates so Maps lands on the spot", async () => {
     const writeText = copyVenue(`${invitation.reception.lat}, ${invitation.reception.lng}`);
-    expect(writeText).toHaveBeenCalledWith("13.4616111, 123.37825");
+    expect(writeText).toHaveBeenCalledWith("13.4594914, 123.3756457");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied!" })).toBeInTheDocument());
   });
 
