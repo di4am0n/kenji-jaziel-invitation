@@ -184,10 +184,10 @@ function What() {
       <div className="reveal relative mx-auto max-w-3xl">
         <SectionTitle eyebrow="What" title="My Christening" subtitle="A day of faith, love and family." />
         <div className="keepsake-booklet relative mt-10 grid sm:grid-cols-2">
-          <BookletPage chapter="I" icon={<Church className="h-9 w-9" />} title="Baptism Ceremony">
+          <BookletPage chapter="I" title="Baptism Ceremony">
             I'll receive the sacrament of baptism, surrounded by the people I love most.
           </BookletPage>
-          <BookletPage chapter="II" icon={<PartyPopper className="h-9 w-9" />} title="Reception to follow">
+          <BookletPage chapter="II" title="Reception to follow">
             After the ceremony, let's celebrate together with food, laughter and happy memories.
           </BookletPage>
         </div>
@@ -196,22 +196,21 @@ function What() {
   );
 }
 
-function BookletPage({ chapter, icon, title, children }: { chapter: string; icon: React.ReactNode; title: string; children: React.ReactNode }) {
+function BookletPage({ chapter, title, children }: { chapter: string; title: string; children: React.ReactNode }) {
   return (
-    <article className="booklet-page relative flex min-w-0 flex-col px-8 pb-8 pt-9 sm:px-9 sm:pb-10 sm:pt-11">
+    <article className="booklet-page relative flex min-w-0 flex-col px-8 pb-7 pt-8 sm:px-9 sm:pb-8 sm:pt-9">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-medium uppercase text-muted-foreground">Part {chapter}</p>
         <span aria-hidden="true" className="font-display text-sm italic text-gold-deep">KJ</span>
       </div>
-      <div aria-hidden="true" className="booklet-emblem mt-6 flex h-16 w-16 items-center justify-center text-primary">{icon}</div>
-      <h3 className="mt-5 text-3xl font-semibold leading-tight text-primary">{title}</h3>
+      <h3 className="mt-6 text-3xl font-semibold leading-tight text-primary">{title}</h3>
       <div aria-hidden="true" className="my-5 flex items-center gap-3">
         <span className="h-px w-12 bg-gold-deep/50" />
         <Star className="h-3 w-3 text-gold-deep" />
         <span className="h-px flex-1 bg-gold-deep/25" />
       </div>
       <p className="text-sm leading-relaxed text-foreground">{children}</p>
-      <span aria-hidden="true" className="mt-7 text-right font-display text-sm italic text-muted-foreground">{chapter === "I" ? "01" : "02"}</span>
+      <span aria-hidden="true" className="mt-6 text-right font-display text-sm italic text-muted-foreground">{chapter === "I" ? "01" : "02"}</span>
     </article>
   );
 }

@@ -314,11 +314,6 @@
   background: var(--gradient-booklet-fold);
   pointer-events: none;
 }
-.invitation-story .booklet-emblem {
-  border: 1px solid color-mix(in oklab, var(--gold-deep) 50%, transparent);
-  border-radius: 50% 50% 4px 4px;
-  background: var(--gradient-paper), var(--secondary);
-}
 @media (min-width: 640px) {
   .invitation-story .booklet-page + .booklet-page {
     border-top: 0;
