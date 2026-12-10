@@ -1,4 +1,5 @@
 # Tasks
+- [x] Restyle My Christening as an open keepsake booklet and verify phone/desktop layouts.
 - [x] Replace the centered venue panel with two keepsake passes and verify phone/desktop layouts and copy actions.
 - [x] Add cloud-scalloped section transitions and a monogrammed stationery message.
 - [x] Combine countdown and date into a keepsake ticket and refine venue stationery.

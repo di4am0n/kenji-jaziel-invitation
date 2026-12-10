@@ -283,6 +283,60 @@
   --gradient-paper: repeating-linear-gradient(35deg, color-mix(in oklab, var(--gold) 6%, transparent) 0 1px, transparent 1px 5px);
   --gradient-foil-shine: linear-gradient(110deg, transparent 30%, color-mix(in oklab, var(--cream) 65%, transparent) 48%, transparent 65%);
   --shadow-paper: inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent), inset 0 0 0 7px var(--cream), inset 0 0 0 8px color-mix(in oklab, var(--gold) 22%, transparent), 0 16px 35px -22px color-mix(in oklab, var(--primary) 50%, transparent);
+  --shadow-booklet: 0 4px 0 -1px var(--cream), 0 5px 0 -1px color-mix(in oklab, var(--gold) 45%, var(--cream)), 0 8px 0 -2px var(--cream), 0 22px 35px -22px color-mix(in oklab, var(--primary) 50%, transparent);
+  --gradient-booklet-fold: linear-gradient(180deg, transparent, color-mix(in oklab, var(--gold-deep) 12%, transparent) 38%, color-mix(in oklab, var(--primary) 12%, transparent) 49%, color-mix(in oklab, var(--cream) 90%, transparent) 51%, transparent);
+}
+
+.invitation-story .keepsake-booklet {
+  background: var(--gradient-paper), var(--cream);
+  border: 1px solid color-mix(in oklab, var(--gold-deep) 40%, transparent);
+  border-radius: 6px;
+  box-shadow: var(--shadow-booklet);
+}
+.invitation-story .booklet-page::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid color-mix(in oklab, var(--gold-deep) 25%, transparent);
+  pointer-events: none;
+}
+.invitation-story .booklet-page + .booklet-page {
+  border-top: 1px solid color-mix(in oklab, var(--gold-deep) 35%, transparent);
+}
+.invitation-story .keepsake-booklet::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 24px;
+  transform: translateY(-50%);
+  background: var(--gradient-booklet-fold);
+  pointer-events: none;
+}
+.invitation-story .booklet-emblem {
+  border: 1px solid color-mix(in oklab, var(--gold-deep) 50%, transparent);
+  border-radius: 50% 50% 4px 4px;
+  background: var(--gradient-paper), var(--secondary);
+}
+@media (min-width: 640px) {
+  .invitation-story .booklet-page + .booklet-page {
+    border-top: 0;
+    border-left: 1px solid color-mix(in oklab, var(--gold-deep) 35%, transparent);
+  }
+  .invitation-story .keepsake-booklet::after {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    width: 24px;
+    height: auto;
+    transform: translateX(-50%);
+    background: var(--gradient-booklet-fold-horizontal);
+  }
+}
+:root {
+  --gradient-booklet-fold-horizontal: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold-deep) 12%, transparent) 38%, color-mix(in oklab, var(--primary) 12%, transparent) 49%, color-mix(in oklab, var(--cream) 90%, transparent) 51%, transparent);
 }
 
 .storybook-band::before,
