@@ -20,8 +20,8 @@ const copyVenue = (text: string) => {
 };
 
 describe("venue copy actions", () => {
-  it("keeps the reception at Plus Code F96H+W3J (13.4623281, 123.3776281)", () => {
-    expect(invitation.reception.address).toBe("F96H+W3J, Baao, Camarines Sur");
+  it("shows the requested Salvacion address while preserving the exact reception pin", () => {
+    expect(invitation.reception.address).toBe("Salvacion, Baao, Camarines Sur");
     expect(invitation.reception.lat).toBeCloseTo(13.4623281, 7);
     expect(invitation.reception.lng).toBeCloseTo(123.3776281, 7);
   });

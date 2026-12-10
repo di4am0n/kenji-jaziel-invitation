@@ -10,7 +10,7 @@ import balloon from "@/assets/balloon.png";
 import { EnvelopeIntro } from "@/components/invite/EnvelopeIntro";
 import { MusicToggle } from "@/components/invite/MusicToggle";
 import { Rsvp } from "@/components/invite/Rsvp";
-import { AddToCalendar, CopyButton, Countdown, CountdownPill } from "@/components/invite/GuestTools";
+import { AddToCalendar, CopyButton, Countdown } from "@/components/invite/GuestTools";
 import {
   Cloud,
   CrossDivider,
@@ -121,7 +121,10 @@ function Who() {
             <Star className="h-6 w-6" />
             <span className="text-2xl">∽</span>
           </div>
-          <CountdownPill className="mt-5" />
+          <p className="mx-auto mt-5 inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-gold/70 bg-cream/70 px-4 py-2 text-xs font-semibold text-primary shadow-soft">
+            <CalendarHeart className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+            <span>{inv.date}</span>
+          </p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[16rem] sm:max-w-sm">
@@ -136,11 +139,7 @@ function Who() {
         </div>
       </div>
 
-      <p className="relative mt-16 text-center text-xl text-primary sm:text-2xl">
-        Come celebrate my Christening with me!
-      </p>
-
-      <div className="relative mt-6 flex flex-wrap items-center justify-center gap-3">
+      <div className="relative mt-14 flex flex-wrap items-center justify-center gap-3">
         <a href="#what" className={pillPrimary}>
           See the details <span aria-hidden="true">↓</span>
         </a>
@@ -168,7 +167,7 @@ function Who() {
           receive the blessing of baptism.
         </p>
         <p className="mt-3 leading-relaxed text-foreground">
-          Please join Mama, Papa and me for a celebration filled with faith, love and happy memories.
+          Having you beside Mama, Papa and me will make this day even more special.
         </p>
       </div>
     </section>
@@ -182,13 +181,13 @@ function What() {
       <Cloud className="-right-14 top-6 w-40 sm:w-56" />
       <Star className="absolute left-8 top-10 h-5 w-5 animate-twinkle" />
       <div className="reveal relative mx-auto max-w-3xl">
-        <SectionTitle eyebrow="What" title="My Christening" subtitle="A day of faith, love and family." />
+        <SectionTitle eyebrow="What" title="My Christening" subtitle="The beginning of my journey in faith." />
         <div className="keepsake-booklet relative mt-10 grid sm:grid-cols-2">
-          <BookletPage chapter="I" title="Baptism Ceremony">
-            I'll receive the sacrament of baptism, surrounded by the people I love most.
+          <BookletPage chapter="I" title="Welcomed into faith">
+            Through the sacrament of baptism, I'll begin my life in the Church, with my godparents beside me to help guide the way.
           </BookletPage>
-          <BookletPage chapter="II" title="Reception to follow">
-            After the ceremony, let's celebrate together with food, laughter and happy memories.
+          <BookletPage chapter="II" title="Surrounded by love">
+            This day is also a chance for our family and friends to gather, share a meal and make my first christening memories together.
           </BookletPage>
         </div>
       </div>
@@ -240,11 +239,7 @@ function When() {
             <CalendarHeart className="mx-auto h-9 w-9 text-gold-deep" aria-hidden="true" />
             <p className="mt-3 text-2xl font-bold text-primary sm:text-3xl">{inv.date}</p>
             <div className="mx-auto my-6 h-px w-24 bg-linear-to-r from-transparent via-gold-deep to-transparent" />
-            <div className="grid gap-6 sm:grid-cols-2">
-              <TimeRow label="Ceremony" value={inv.ceremonyTime} />
-              <TimeRow label="Reception" value={inv.reception.time} />
-            </div>
-            <div className="mt-8">
+            <div className="mt-6">
               <p className="mb-3 text-xs font-semibold uppercase text-muted-foreground">Add to your calendar</p>
               <AddToCalendar />
             </div>
@@ -252,18 +247,6 @@ function When() {
         </div>
       </div>
     </section>
-  );
-}
-
-function TimeRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col items-center gap-1">
-      <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-        <Clock className="h-4 w-4" aria-hidden="true" />
-        {label}
-      </span>
-      <span className="text-lg font-bold text-primary">{value}</span>
-    </div>
   );
 }
 
@@ -553,7 +536,7 @@ function Closing() {
       <LaurelCrest />
       <p className="mt-4 font-display text-2xl text-primary">With little hugs, {inv.fullName}</p>
       <p className="mt-2 font-display text-lg text-foreground">Together with Mama & Papa, {inv.parents}</p>
-      <p className="mt-6 font-display text-3xl italic text-primary sm:text-4xl">I can't wait to celebrate with you!</p>
+       <p className="mt-6 font-display text-3xl italic text-primary sm:text-4xl">Thank you for being part of my first chapter.</p>
       <a href="#who" className={`relative mt-8 ${pillGhost}`}>
         <span aria-hidden="true">↑</span> Back to top
       </a>

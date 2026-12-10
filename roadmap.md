@@ -1,4 +1,5 @@
 # Tasks
+- [x] Simplify repeated invitation information while preserving the booklet, venue details and guest actions; verify phone and desktop.
 - [x] Restyle My Christening as an open keepsake booklet and verify phone/desktop layouts.
 - [x] Replace the centered venue panel with two keepsake passes and verify phone/desktop layouts and copy actions.
 - [x] Add cloud-scalloped section transitions and a monogrammed stationery message.

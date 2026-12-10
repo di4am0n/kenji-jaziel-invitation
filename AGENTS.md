@@ -39,3 +39,4 @@ use the editor.
 - CopyButton copies only its supplied text; the chapel passes its plain name and address, the reception its venue name only, keeping clipboard actions separate from navigation.
 - VenueBlock renders independent ceremony and reception passes using the same event data and copy actions, so their visual treatments cannot diverge from guest details.
 - The What section uses shared BookletPage articles and invitation-scoped booklet styles, with a vertical mobile fold and horizontal desktop spread, to preserve readable chapter layouts without affecting letters.
+- Keep the opening date badge static, the When ticket as the sole countdown, and specific event times in the Where passes; this gives each section a distinct purpose without inventing program details.
