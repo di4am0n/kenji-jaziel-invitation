@@ -276,7 +276,7 @@ function Where() {
       <Star className="absolute left-5 top-6 h-5 w-5 animate-twinkle" />
       <div className="reveal relative mx-auto max-w-xl">
         <SectionTitle eyebrow="Where" title="Celebrate with me" />
-        <div className="venue-stationery mt-10 rounded-2xl p-6 sm:p-8">
+        <div className="mt-10">
           <VenueBlock
             icon={<Church className="h-7 w-7" />}
             label="Ceremony"
@@ -284,10 +284,10 @@ function Where() {
             address={inv.church.address}
             time={inv.ceremonyTime}
           />
-          <div className="my-10 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px flex-1 bg-linear-to-r from-transparent to-gold-deep" />
+          <div className="my-7 flex items-center gap-3">
+            <span className="h-px flex-1 bg-gold-deep/40" aria-hidden="true" />
             <span className="font-display text-xl italic text-primary">Reception to follow</span>
-            <span className="h-px flex-1 bg-linear-to-l from-transparent to-gold-deep" />
+            <span className="h-px flex-1 bg-gold-deep/40" aria-hidden="true" />
           </div>
           <VenueBlock
             icon={<PartyPopper className="h-7 w-7" />}
@@ -296,6 +296,7 @@ function Where() {
             address={inv.reception.address}
             time={inv.reception.time}
             copyText={inv.reception.name}
+            reception
           />
         </div>
       </div>
@@ -310,6 +311,7 @@ function VenueBlock({
   address,
   time,
   copyText,
+  reception = false,
 }: {
   icon: React.ReactNode;
   label: string;
@@ -317,30 +319,32 @@ function VenueBlock({
   address: string;
   time: string;
   copyText?: string;
+  reception?: boolean;
 }) {
   const small =
     "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-primary/25 bg-cream px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary";
   return (
-    <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
-      <div className="sm:mx-0">
-        <IconBadge>{icon}</IconBadge>
-      </div>
-      <div className="w-full flex-1">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">{label}</p>
-        <p className="mt-1 text-lg font-bold text-primary">{name}</p>
-        <p className="mt-1 flex items-start justify-center gap-1.5 text-sm text-foreground sm:justify-start">
-          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
-          {address}
-        </p>
-        <p className="mt-1 flex items-center justify-center gap-1.5 text-sm text-foreground sm:justify-start">
-          <Clock className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
-          {time}
-        </p>
-        <div className="mt-4 flex justify-center sm:justify-start">
-          <CopyButton text={copyText ?? `${name}, ${address}`} className={small} />
+    <article aria-label={`${label} venue`} className={cn("venue-pass relative rounded-lg border border-gold-deep/40 text-left shadow-soft", reception ? "venue-pass-reception sm:ml-6" : "bg-cream sm:mr-6")}>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gold-deep/25 px-5 py-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-deep/40 bg-cream text-primary" aria-hidden="true">{icon}</span>
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">{label}</p>
         </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-cream px-3 py-1.5 text-xs font-semibold text-primary">
+          <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />{time}
+        </span>
       </div>
-    </div>
+      <div className="px-5 pb-5 pt-5 sm:px-6">
+        <h3 className="font-display text-3xl font-semibold leading-tight text-primary">{name}</h3>
+        <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-foreground">
+          <MapPin className="mt-1 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+          <span>{address}</span>
+        </p>
+      </div>
+      <div className="border-t border-dashed border-gold-deep/40 px-5 py-4 sm:px-6">
+          <CopyButton text={copyText ?? `${name}, ${address}`} className={small} />
+      </div>
+    </article>
   );
 }
 

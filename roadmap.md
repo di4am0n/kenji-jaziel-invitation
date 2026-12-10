@@ -1,4 +1,5 @@
 # Tasks
+- [x] Replace the centered venue panel with two keepsake passes and verify phone/desktop layouts and copy actions.
 - [x] Add cloud-scalloped section transitions and a monogrammed stationery message.
 - [x] Combine countdown and date into a keepsake ticket and refine venue stationery.
 - [x] Add restrained drifting stardust and embossed gift-card shine.

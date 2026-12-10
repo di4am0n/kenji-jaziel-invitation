@@ -355,6 +355,12 @@
   background: var(--gradient-paper), var(--cream);
   box-shadow: var(--shadow-paper);
 }
+.invitation-story .venue-pass {
+  background-image: var(--gradient-paper);
+}
+.invitation-story .venue-pass-reception {
+  background-color: var(--secondary);
+}
 .attire-baby-blue { background-color: var(--attire-baby-blue); }
 .attire-powder-blue { background-color: var(--attire-powder-blue); }
 .attire-dusty-blue { background-color: var(--attire-dusty-blue); }

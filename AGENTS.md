@@ -37,3 +37,4 @@ use the editor.
 - Invitation stationery effects are scoped to the invitation page and semantic global CSS tokens; keep letter styling independent so visual invitation updates cannot change downloadable letters.
 - Attire swatches use the shared Button and Radix Popover for mouse, keyboard, and touch labels; preserve the compact background-free palette layout.
 - CopyButton copies only its supplied text; the chapel passes its plain name and address, the reception its venue name only, keeping clipboard actions separate from navigation.
+- VenueBlock renders independent ceremony and reception passes using the same event data and copy actions, so their visual treatments cannot diverge from guest details.
