@@ -24,7 +24,7 @@ export const invitation = {
   },
   reception: {
     name: "Belches - Batan Residence",
-    address: "F96H+W3J, Baao, Camarines Sur",
+    address: "Salvacion, Baao, Camarines Sur",
     time: "12:00 NN",
     // Plus Code F96H+W3J (full 7Q55F96H+W3J) — confirmed reception pin.
     lat: 13.4623281,
