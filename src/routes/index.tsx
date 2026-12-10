@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
-import kenjiCutout from "@/assets/kenji-cutout.png.asset.json";
+import kenjiHead from "@/assets/kenji-head.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Church, MapPin, PartyPopper, CalendarHeart, Clock, ExternalLink } from "lucide-react";
 
@@ -78,10 +78,10 @@ function PhotoArch() {
     <div className="relative">
       <div aria-hidden="true" className="absolute -inset-6 rounded-full bg-sky-soft/70 blur-3xl" />
       <img
-        src={kenjiCutout.url}
+        src={kenjiHead.url}
         alt={`Baby ${inv.firstName}`}
-        width={678}
-        height={1000}
+        width={625}
+        height={787}
         className="relative mx-auto w-full drop-shadow-[0_18px_30px_rgba(30,64,120,0.35)]"
       />
     </div>
