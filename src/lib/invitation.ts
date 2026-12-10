@@ -39,7 +39,7 @@ export const invitation = {
     // Leave empty and guests will pick who to send it to.
     phone: "639381825113", // text messages (SMS)
     whatsapp: "639630953851", // WhatsApp replies
-    deadline: "Kindly let us know by [RSVP DATE]",
+    deadline: "Kindly let us know on or before January 5, 2027",
   },
   // Ninong / ninang lists — written first name first and sorted A–Z by first name.
   godfathers: [
