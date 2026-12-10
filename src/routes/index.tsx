@@ -295,7 +295,7 @@ function Where() {
             name={inv.reception.name}
             address={inv.reception.address}
             time={inv.reception.time}
-            copyText={`${inv.reception.lat}, ${inv.reception.lng}`}
+            copyText={inv.reception.name}
           />
         </div>
       </div>

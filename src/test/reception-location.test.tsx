@@ -26,9 +26,9 @@ describe("venue copy actions", () => {
     expect(invitation.reception.lng).toBeCloseTo(123.3776281, 7);
   });
 
-  it("copies the reception as its exact pin coordinates so Maps lands on the spot", async () => {
-    const writeText = copyVenue(`${invitation.reception.lat}, ${invitation.reception.lng}`);
-    expect(writeText).toHaveBeenCalledWith("13.4623281, 123.3776281");
+  it("copies the reception as just its venue name", async () => {
+    const writeText = copyVenue(invitation.reception.name);
+    expect(writeText).toHaveBeenCalledWith("Belches - Batan Residence");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied!" })).toBeInTheDocument());
   });
 
