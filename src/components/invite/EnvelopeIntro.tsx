@@ -101,11 +101,11 @@ export function EnvelopeIntro() {
         {/* wax seal */}
         <span
           className={cn(
-            "absolute left-1/2 top-[60%] z-40 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold-gradient shadow-soft ring-4 ring-cream/60 transition-all duration-300",
+            "monogram-seal absolute left-1/2 top-[60%] z-40 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full font-display text-2xl font-semibold text-primary transition-all duration-300",
             opened && "scale-50 opacity-0",
           )}
         >
-          <Cross className="h-7 w-5 fill-primary" />
+          KJ
         </span>
       </button>
 
